@@ -15,11 +15,11 @@ Além disso, o estudo se configura como uma replicação diferenciada do \textit
 Para garantir a reprodutibilidade e o rigor científico da análise, o experimento foi delineado a partir do isolamento e da manipulação de variáveis específicas. Foram definidos como fatores experimentais desta pesquisa:
 
 \begin{itemize}
-    \item \textbf{Linguagem de programação alvo:} Go, selecionada por representar um dos principais padrões modernos para arquiteturas \textit{cloud-native};
-    \item \textbf{Motor de análise simbólica (SAST):} Semgrep, selecionado por sua arquitetura de análise baseada em Árvore de Sintaxe Abstrata (AST) que dispensa a etapa de compilação (\textit{build}). Por operar diretamente sobre o código-fonte e apontar a vulnerabilidade na linha exata, o Semgrep viabiliza a varredura automatizada de \textit{commits} históricos independentemente da integridade estrutural do repositório. As regras aplicadas são as do conjunto público \texttt{p/default}, mantido pelos desenvolvedores do Semgrep;
+    \item \textbf{Linguagem de programação alvo:} Go\footnote{Disponível em: \url{https://go.dev/}. Acesso em: 30 nov. 2026.}, selecionada por representar um dos principais padrões modernos para arquiteturas \textit{cloud-native};
+    \item \textbf{Motor de análise simbólica (SAST):} Semgrep\footnote{Disponível em: \url{https://semgrep.dev/}. Acesso em: 30 nov. 2026.}, selecionado por sua arquitetura de análise baseada em Árvore de Sintaxe Abstrata (AST) que dispensa a etapa de compilação (\textit{build}). Por operar diretamente sobre o código-fonte e apontar a vulnerabilidade na linha exata, o Semgrep viabiliza a varredura automatizada de \textit{commits} históricos independentemente da integridade estrutural do repositório. As regras aplicadas são as do conjunto público \texttt{p/default}, mantido pelos desenvolvedores do Semgrep;
    \item \textbf{Modelos de inferência:} atuam como motores de avaliação, e representam o estado da arte na compreensão de código \cite{hou2024large}. O fator é composto por duas naturezas de modelo, com papéis distintos no experimento:
    \begin{itemize}
-       \item \textbf{Modelos locais, executados por meio do \textit{Ollama}.} O \texttt{qwen2.5-coder:7b}, em quantização \texttt{Q4\_K\_M}, é o modelo principal das execuções e responde pela maior parte dos vereditos produzidos. O \texttt{gemma2:9b} é executado como segundo ponto do eixo de modelo, para verificar se a variação de família e de escala altera as conclusões. A execução local é adotada por três razões: custo nulo, ausência de limite de requisições (o que viabiliza execuções sobre a população inteira) e determinismo, assegurado por temperatura zero e semente fixa, o que torna as execuções reproduzíveis na mesma configuração;
+       \item \textbf{Modelos locais, executados por meio do \textit{Ollama}\footnote{Disponível em: \url{https://ollama.com/}. Acesso em: 30 nov. 2026.}.} O \texttt{qwen2.5-coder:7b}\footnote{Disponível em: \url{https://ollama.com/library/qwen2.5-coder}. Acesso em: 30 nov. 2026.}, em quantização \texttt{Q4\_K\_M}, é o modelo principal das execuções e responde pela maior parte dos vereditos produzidos. O \texttt{gemma2:9b}\footnote{Disponível em: \url{https://ollama.com/library/gemma2}. Acesso em: 30 nov. 2026.} é executado como segundo ponto do eixo de modelo, para verificar se a variação de família e de escala altera as conclusões. A execução local é adotada por três razões: custo nulo, ausência de limite de requisições (o que viabiliza execuções sobre a população inteira) e determinismo, assegurado por temperatura zero e semente fixa, o que torna as execuções reproduzíveis na mesma configuração;
        \item \textbf{Modelo comercial, acessado por API.} O \texttt{gpt-6-luna} (OpenAI) repete os dois modos de execução sobre a mesma população, para verificar até onde as conclusões dos modelos locais se estendem. É um modelo econômico de geração recente, como o que uma equipe usaria para triar alertas a cada \textit{commit}, e o seu custo permitiu rodar a população inteira duas vezes. Não é quantizado e tem janela de contexto muito maior que a dos locais \cite{openaidocs2026}, o que evita a perda de amostras discutida na Seção~\ref{sec:limitacoes}. É executado em três configurações:
        \begin{itemize}
            \item sem raciocínio e com temperatura zero, como os locais, duas vezes, porque o fornecedor não oferece semente fixa e é preciso medir quanto o próprio modelo varia. A concordância entre as duas execuções é medida pela fração de casos com o mesmo veredito e pelo $\kappa$ de Cohen \cite{cohen_coefficient_1960}, que desconta a concordância que ocorreria por acaso e vale 1 quando ela é perfeita;
@@ -45,7 +45,7 @@ Para garantir a reprodutibilidade e o rigor científico da análise, o experimen
 
 
 
-A combinação desses fatores permite a execução de testes comparativos rigorosos. Em vez de depender de análises manuais e subjetivas, o experimento utiliza uma base com gabarito para automatizar a validação: o \textit{pipeline} processa os casos da base de validação, realiza a triagem híbrida e tem os seus vereditos cruzados com o gabarito, extraindo evidências de sucesso ou falha.
+A combinação desses fatores permite a execução de testes comparativos. O experimento utiliza uma base com gabarito para automatizar a validação: o \textit{pipeline} processa os casos da base de validação, realiza a triagem híbrida e tem os seus vereditos cruzados com o gabarito, extraindo evidências de sucesso ou falha.
 
 O processo metodológico completo é dividido nas seguintes etapas, que são detalhadas nas seções subsequentes:
 
@@ -98,7 +98,44 @@ integração do código.
 As fases que compõem a arquitetura do artefato estão detalhadas a seguir:
 
 \subsection{Fase 1: Análise Simbólica e Geração de Dados}
-A primeira fase consiste na execução do motor de SAST. Uma vez acionado, o analisador (neste estudo, a ferramenta Semgrep) recebe o código-fonte do repositório em Go e, sem a necessidade de compilá-lo, aplica o seu conjunto de regras de segurança diretamente sobre a estrutura sintática do código em busca de vulnerabilidades mapeadas. O principal artefato de saída desta fase é um relatório estruturado no formato SARIF (\textit{Static Analysis Results Interchange Format}), que contém a localização do alerta (arquivo e linha), o identificador da regra que o emitiu, a mensagem do motor e a categoria da fraqueza associada (CWE). O relatório não traz o caminho que o dado percorre da origem até a função crítica, porque a edição aberta do Semgrep só acompanha esse caminho dentro de um mesmo arquivo \cite{semgrepdocs}. O que segue para as fases seguintes é, portanto, um alerta pontual: um local no código, sem o caminho que levou até ele.
+A primeira fase consiste na execução do motor de SAST. Uma vez acionado, o analisador (neste estudo, a ferramenta Semgrep) recebe o código-fonte do repositório em Go e, sem a necessidade de compilá-lo, aplica o seu conjunto de regras de segurança diretamente sobre a estrutura sintática do código em busca de vulnerabilidades mapeadas.
+
+O principal artefato de saída desta fase é um relatório estruturado no formato SARIF (\textit{Static Analysis Results Interchange Format}), que contém a localização do alerta (arquivo e linha), o identificador da regra que o emitiu, a mensagem do motor e a categoria da fraqueza associada (CWE). A Figura~\ref{fig:sarif} mostra um trecho desse relatório. Cada alerta traz só o identificador da regra que o emitiu, e a CWE fica na descrição dessa regra, em outra parte do mesmo relatório. Para saber a CWE de um alerta, a esteira procura a regra com aquele identificador.
+
+O relatório não traz o caminho que o dado percorre da origem até a função crítica, porque a edição aberta do Semgrep só acompanha esse caminho dentro de um mesmo arquivo \cite{semgrepdocs}. O que segue para as fases seguintes é, portanto, um alerta pontual: um local no código, sem o caminho que levou até ele.
+
+\begin{figure}[htpb]
+    \centering
+    \caption[Trecho de um relatório SARIF do Semgrep]{Trecho de um relatório SARIF emitido pelo Semgrep. Os campos que a esteira não usa foram omitidos e estão marcados com [...]}
+    \label{fig:sarif}
+    \scriptsize
+\begin{verbatim}
+{
+  "version": "2.1.0",
+  "runs": [{
+    "tool": {"driver": {
+      "name": "Semgrep OSS",
+      "rules": [{
+        "id": "go.lang.security.audit.net.cookie-missing-secure.cookie-missing-secure",
+        "properties": {"tags": [
+          "CWE-614: Sensitive Cookie in HTTPS Session Without 'Secure' Attribute",
+          [...] ]}
+      }]
+    }},
+    "results": [{
+      "ruleId": "go.lang.security.audit.net.cookie-missing-secure.cookie-missing-secure",
+      "message": {"text": "A session cookie was detected without setting
+                  the 'Secure' flag. [...]"},
+      "locations": [{"physicalLocation": {
+        "artifactLocation": {"uri": "internal/web/oidc.go"},
+        "region": {"startLine": 113, "endLine": 121}
+      }}]
+    }]
+  }]
+}
+\end{verbatim}
+    \fonteautores
+\end{figure}
 
 A edição aberta é a usada em todas as execuções da esteira. A edição proprietária, que acompanha o dado entre arquivos e estava disponível em plano gratuito, foi avaliada à parte, numa amostra de casos, para verificar se o alcance entre arquivos mudaria a detecção e justificaria trocar de edição. O resultado dessa verificação, e o motivo de a troca não ter sido feita, estão na Seção~\ref{subsec:h2}.
 
@@ -115,7 +152,7 @@ A fase final da arquitetura executa a chamada ao modelo de linguagem definido no
 \label{sec:prompts}
 Considerando o objetivo de avaliar a eficácia da arquitetura híbrida na triagem de alertas de segurança, o experimento foi estruturado para isolar e medir o impacto do contexto semântico na tomada de decisão do modelo de linguagem. Para isso, a etapa de inferência neural emprega duas abordagens distintas de \textit{prompting} (um modelo de controle e um experimental). Ambas as abordagens herdam os fundamentos de \textit{prompt programming} descritos na fundamentação teórica, mas diferem na quantidade e na qualidade do contexto injetado.
 
-Para garantir o determinismo estrutural necessário em um \textit{pipeline} automatizado, ambas as requisições compartilham uma arquitetura base focada na extração de um raciocínio estruturado (\textit{Chain-of-Thought}). O modelo é forçado, via parâmetros de API (com temperatura zero, exceto nas execuções com raciocínio do modelo comercial) e instruções de sistema, a retornar exclusivamente um objeto JSON contendo dois campos: o veredito final binário (\texttt{verdict}: ``VP'' ou ``FP'') e a justificativa técnica (\texttt{reasoning}). Nesta etapa, o modelo é explicitamente instruído a atuar apenas como um classificador para a triagem do alerta, sendo vetada qualquer tentativa de reescrita ou sugestão de correção do código-fonte. A exigência da justificativa obriga o modelo a explicitar os critérios usados na classificação, o que permite a análise qualitativa das respostas.
+Para garantir o determinismo estrutural necessário em um \textit{pipeline} automatizado, ambas as requisições compartilham uma mesma saída estruturada. O modelo é forçado, via parâmetros de API (com temperatura zero, exceto nas execuções com raciocínio do modelo comercial) e por instrução no próprio \textit{prompt}, a retornar exclusivamente um objeto JSON contendo dois campos: o veredito final binário (\texttt{verdict}: ``VP'' ou ``FP'') e a justificativa técnica (\texttt{reasoning}). O \textit{prompt} pede apenas um veredito e uma justificativa, e não uma correção do código, de modo que o modelo atua só como classificador. A exigência da justificativa obriga o modelo a explicitar os critérios usados na classificação, o que permite a análise qualitativa das respostas.
 
 As duas abordagens de \textit{prompt} concebidas para o experimento estão detalhadas a
 seguir; a Figura~\ref{fig:prompt} contrasta a sua anatomia, evidenciando as camadas de
@@ -132,12 +169,12 @@ enriquecimento que distinguem o \textit{prompt} especialista do controle.
                       minimum height=6.5mm, inner sep=2pt}
     ]
         \node[title] (bt) {Baseline (\textit{Zero-Shot})};
-        \node[layer, fill=black!6, below=2mm of bt] (b1) {\textit{System}: assistente genérico de segurança};
-        \node[layer, fill=black!6, below=2mm of b1] (b2) {\textit{User}: trecho de código + alerta do Semgrep};
+        \node[layer, fill=black!6, below=2mm of bt] (b1) {Papel: analista de segurança de aplicações};
+        \node[layer, fill=black!6, below=2mm of b1] (b2) {Dados: trecho de código + alerta do Semgrep};
 
         \node[title, right=12mm of bt] (et) {Especialista};
-        \node[layer, fill=blue!8, below=2mm of et] (e1) {\textit{System}: arquiteto de segurança sênior em Go};
-        \node[layer, fill=blue!8, below=2mm of e1] (e2) {\textit{User}: trecho de código + alerta do Semgrep};
+        \node[layer, fill=blue!8, below=2mm of et] (e1) {Papel: arquiteto de segurança sênior em Go};
+        \node[layer, fill=blue!8, below=2mm of e1] (e2) {Dados: trecho de código + alerta do Semgrep};
         \node[layer, fill=blue!8, below=2mm of e2] (e3) {{}+ Ancoragem teórica da CWE};
         \node[layer, fill=blue!8, below=2mm of e3] (e4) {{}+ Heurísticas semânticas de Go};
         \node[layer, fill=blue!8, below=2mm of e4] (e5) {{}+ Demonstração por contraste (\textit{few-shot})};
@@ -148,7 +185,30 @@ enriquecimento que distinguem o \textit{prompt} especialista do controle.
 \subsection{O \textit{Prompt} de Controle (\textit{Baseline})}
 O \textit{prompt} de controle opera sob o paradigma \textit{Zero-Shot}, representando a abordagem mais ingênua de integração de um LLM a uma ferramenta de SAST. O seu objetivo é estabelecer a linha de base (\textit{baseline}) do desempenho do modelo ao analisar a linguagem Go, sem o benefício do direcionamento especializado.
 
-Nesta estrutura, o \textit{System Prompt} define o modelo genericamente como um assistente de segurança. O \textit{User Prompt} injeta apenas os dados brutos extraídos da Fase 1: o trecho de código apontado e a mensagem de alerta original do Semgrep. Não são fornecidas definições teóricas sobre a CWE, exemplos de resolução ou heurísticas específicas da linguagem. Avalia-se, assim, a capacidade latente e intrínseca do LLM em validar o código valendo-se unicamente do seu treinamento original.
+Nesta estrutura, a primeira linha do \textit{prompt} define o modelo genericamente como um analista de segurança de aplicações. Em seguida, o \textit{prompt} traz apenas os dados brutos extraídos da Fase 1, o trecho de código apontado e a mensagem de alerta original do Semgrep. Não são fornecidas definições teóricas sobre a CWE, exemplos de resolução ou heurísticas específicas da linguagem. Avalia-se, assim, a capacidade latente e intrínseca do LLM em validar o código valendo-se unicamente do seu treinamento original. A Figura~\ref{fig:prompt-baseline} apresenta o texto do \textit{prompt} de controle, na formulação sobre o alerta, e o Apêndice~\ref{ap:prompt-real} o mostra preenchido para um caso real.
+
+\begin{figure}[htpb]
+    \centering
+    \caption[Texto do \textit{prompt} de controle]{Texto do \textit{prompt} de controle (\textit{baseline}), na formulação sobre o alerta. O campo \texttt{\{contexto\}} recebe o alerta e o código da função}
+    \label{fig:prompt-baseline}
+    \scriptsize
+\begin{verbatim}
+Atue como um analista de segurança de aplicações.
+
+Abaixo está um alerta emitido por uma ferramenta de análise estática sobre um
+trecho de código Go, junto com o código ao redor do ponto apontado. Decida se o
+alerta é um VERDADEIRO POSITIVO (VP) — descreve uma vulnerabilidade real neste
+código — ou um FALSO POSITIVO (FP) — o padrão foi sinalizado, mas neste
+contexto não constitui vulnerabilidade.
+
+ALERTA E CÓDIGO FONTE:
+{contexto}
+
+RESPONDA ESTRITAMENTE EM JSON, contendo duas chaves exatas:
+{"verdict": "VP" ou "FP", "reasoning": "Sua justificativa técnica e direta"}
+\end{verbatim}
+    \fonteautores
+\end{figure}
 
 \subsection{O \textit{Prompt} Especialista}
 Em contraste com o controle, o \textit{prompt} especialista representa a aplicação integral da arquitetura híbrida proposta e da engenharia de contexto. Essa abordagem fornece ao modelo referências concretas sobre a fraqueza em análise, de modo que a avaliação parta de critérios explícitos, e não apenas do conhecimento genérico adquirido no treinamento. O conteúdo sobre cada CWE é organizado numa \textbf{ficha}, e cada caso recebe apenas a ficha da sua CWE. O \textbf{catálogo} reúne 15 fichas, além de uma ficha genérica, usada para as CWEs sem ficha própria. Cada ficha é dividida em três camadas de enriquecimento:
@@ -159,7 +219,53 @@ Em contraste com o controle, o \textit{prompt} especialista representa a aplica�
     \item \textbf{Demonstração por Contraste (\textit{Few-Shot Prompting}):} Aplicação da técnica de aprendizado com poucos exemplos, fornecendo ao modelo pares prévios de códigos em Go que representam um Verdadeiro Positivo e um Falso Positivo para a mesma CWE. Esses exemplos auxiliam o modelo a calibrar o seu padrão de reconhecimento e a compreender os limites da intenção semântica antes de avaliar a amostra real retida pelo \textit{pipeline}.
 \end{enumerate}
 
-A comparação direta do desempenho (taxa de falsos positivos filtrados e ocorrência de falsos negativos) entre estas duas estruturas de \textit{prompt} sobre o mesmo conjunto de amostras da base de validação forma a base empírica para responder às questões de pesquisa deste estudo.
+A Figura~\ref{fig:prompt-especialista} apresenta o texto do \textit{prompt} especialista. Os campos entre chaves recebem a ficha da CWE do caso, e o Apêndice~\ref{ap:prompt-real} mostra os dois \textit{prompts} montados para um caso real da base. A comparação direta do desempenho (taxa de falsos positivos filtrados e ocorrência de falsos negativos) entre estas duas estruturas de \textit{prompt} sobre o mesmo conjunto de amostras da base de validação forma a base empírica para responder às questões de pesquisa deste estudo.
+
+\begin{figure}[htpb]
+    \centering
+    \caption[Texto do \textit{prompt} especialista]{Texto do \textit{prompt} especialista, na formulação sobre o alerta. Os campos entre chaves recebem a ficha da CWE do caso e o alerta com o código da função}
+    \label{fig:prompt-especialista}
+    \scriptsize
+\begin{verbatim}
+Atue como Arquiteto de Segurança Sênior especialista em Go (Golang).
+
+Abaixo está um alerta emitido por uma ferramenta de análise estática sobre um
+trecho de código Go, junto com o código ao redor do ponto apontado. Decida se o
+alerta é um VERDADEIRO POSITIVO (VP) — descreve uma vulnerabilidade real neste
+código — ou um FALSO POSITIVO (FP) — o padrão foi sinalizado, mas neste
+contexto não constitui vulnerabilidade.
+
+CAMADA 1 — DEFINIÇÃO DA FRAQUEZA ({cwe_header})
+{definicao}
+
+CAMADA 2 — HEURÍSTICA DE TRIAGEM EM GO
+{heuristica_go}
+
+CAMADA 3 — PAR DE REFERÊNCIA (mesma API, contextos opostos)
+
+Exemplo de VERDADEIRO POSITIVO:
+```go
+{exemplo_vp_codigo}
+```
+Por quê: {exemplo_vp_porque}
+
+Exemplo de FALSO POSITIVO:
+```go
+{exemplo_fp_codigo}
+```
+Por quê: {exemplo_fp_porque}
+
+Decida pelo CONTEXTO em que a API é usada, não pelo reconhecimento da API: os
+dois exemplos acima usam a mesma construção e recebem vereditos opostos.
+
+ALERTA E CÓDIGO FONTE:
+{contexto}
+
+RESPONDA ESTRITAMENTE EM JSON, contendo duas chaves exatas:
+{"verdict": "VP" ou "FP", "reasoning": "Sua justificativa técnica e direta"}
+\end{verbatim}
+    \fonteautores
+\end{figure}
 
 \section{Ambiente de Simulação e Integração}
 \label{sec:simulacao}
@@ -245,7 +351,7 @@ figura, é a seta tracejada (Seção~\ref{subsec:modos}).
 
 \subsection{Modos de Execução: Filtro e Triagem}
 \label{subsec:modos}
-O experimento roda a esteira de dois modos. Nos dois, o motor simbólico, a hidratação e o modelo são os mesmos; o que muda é quais casos são enviados ao modelo para julgamento. Cada caso enviado é um ponto do código (arquivo e linha), associado a uma CWE e acompanhado do código da função que o contém.
+O experimento roda a esteira de dois modos, porque cada um responde a uma pergunta diferente. O modo de filtro reproduz o uso real da esteira, em que o modelo só julga o que o analisador alertou, e por isso mede o que a arquitetura entrega na prática. Por causa do ponto cego do analisador, porém, muitos casos vulneráveis nunca chegam ao modelo nesse modo, e os poucos que chegam fazem cada caso pesar muito no \textit{recall}. O modo de triagem simula o cenário em que o analisador tivesse apontado todos os casos vulneráveis, e mede como o modelo se sairia se recebesse todos eles. Nos dois, o motor simbólico, a hidratação e o modelo são os mesmos. O que muda é quais casos são enviados ao modelo para julgamento. Cada caso enviado é um ponto do código (arquivo e linha), associado a uma CWE e acompanhado do código da função que o contém.
 
 No \textbf{modo de filtro}, o modelo só recebe os casos em que o Semgrep emitiu alerta. Se o Semgrep não alertou um caso vulnerável, ele nunca chega ao modelo e é contado apenas na matriz de cobertura. É assim que o sistema funcionaria em operação, e por isso este é o modo padrão das execuções.
 
@@ -304,7 +410,33 @@ Os dois \textit{prompts} descritos na Seção~\ref{sec:prompts} existem em duas 
     \item \textbf{Formulação direta}, empregada no modo de triagem: o especialista descreve uma fraqueza específica, a da CWE do caso, e pergunta se o código a contém; o \textit{baseline} pergunta, de forma genérica, se o código contém alguma vulnerabilidade de segurança. Nos dois, o \textit{prompt} avisa que não há alerta de ferramenta a validar.
 \end{itemize}
 
-As duas formulações entregam a mesma informação: o especialista recebe a CWE e as três camadas de enriquecimento nas duas, e o \textit{baseline} não recebe nenhuma delas em nenhuma das duas. Os \textit{templates} de cada formulação são arquivos distintos, identificados por \textit{hash} em cada linha do registro da execução, de modo que nenhum veredito pode ser atribuído à formulação errada.
+A Tabela~\ref{tab:formulacoes} compara as duas formulações, parte por parte. As duas formulações entregam a mesma informação: o especialista recebe a CWE e as três camadas de enriquecimento nas duas, e o \textit{baseline} não recebe nenhuma delas em nenhuma das duas. Os \textit{templates} de cada formulação são arquivos distintos, identificados por \textit{hash} em cada linha do registro da execução, de modo que nenhum veredito pode ser atribuído à formulação errada.
+
+\begin{table}[htpb]
+    \centering
+    \caption[O que muda entre as duas formulações da pergunta]{O que muda entre as duas formulações da pergunta. Os trechos em letra de máquina de escrever são citações literais dos \textit{prompts}}
+    \label{tab:formulacoes}
+    \renewcommand{\arraystretch}{1.4}
+    \setlength{\tabcolsep}{4pt}
+    \begin{tabular}{|>{\small\raggedright\arraybackslash}p{2.7cm}|>{\small\raggedright\arraybackslash}p{6.1cm}|>{\small\raggedright\arraybackslash}p{6.1cm}|}
+        \hline
+        \textbf{Parte do \textit{prompt}} & \textbf{Sobre o alerta (modo de filtro)} & \textbf{Direta (modo de triagem)} \\
+        \hline
+        O que é apresentado & \texttt{Abaixo está um alerta emitido por uma ferramenta de análise estática sobre um trecho de código Go (...)} & \texttt{Abaixo está um trecho de código Go.} \\
+        \hline
+        Pergunta (especialista) & \texttt{Decida se o alerta é um VERDADEIRO POSITIVO (VP) (...) ou um FALSO POSITIVO (FP) (...)} & \texttt{Decida se ele contém a fraqueza descrita abaixo (...)} \\
+        \hline
+        Pergunta (\textit{baseline}) & igual à do especialista & \texttt{Decida se ele contém uma vulnerabilidade de segurança real (...)} \\
+        \hline
+        Aviso & --- & \texttt{Julgue o código. Não há alerta de ferramenta a validar.} \\
+        \hline
+        Rótulo do código & \texttt{ALERTA E CÓDIGO FONTE:} & \texttt{CÓDIGO FONTE:} \\
+        \hline
+        Resto do \textit{prompt} & \multicolumn{2}{l|}{\small igual nas duas (papel do modelo, camadas da ficha e formato JSON)} \\
+        \hline
+    \end{tabular}
+    \fonteautores
+\end{table}
 
 
 \section{Análise de Dados e Métricas}
@@ -513,4 +645,8 @@ Apesar do rigor na elaboração do delineamento metodológico e da arquitetura d
 \end{itemize}
 
 \section{Uso de Ferramentas de Inteligência Artificial Generativa}
-Para fins de transparência e em conformidade com o Código de Conduta da Sociedade Brasileira de Computação (SBC), declara-se que ferramentas de Inteligência Artificial Generativa (Claude, da Anthropic, e Gemini, do Google) foram utilizadas como apoio à revisão de escrita, à padronização e à formatação textual deste documento. Na auditoria qualitativa da Q4, essas ferramentas foram usadas também para uma pré-classificação das justificativas, segundo o critério registrado antes da amostragem; cada uma das 50 classificações foi depois revisada caso a caso pelos autores, e é a classificação revisada que se apresenta no Capítulo~\ref{cap:resultados}. As ferramentas não participaram da concepção da arquitetura nem da definição do experimento. Todo o conteúdo técnico e as ideias apresentadas são de inteira responsabilidade dos autores.
+Para fins de transparência e em conformidade com o Código de Conduta da Sociedade Brasileira de Computação (SBC), declara-se que ferramentas de Inteligência Artificial Generativa (Claude, da Anthropic, e Gemini, do Google) foram utilizadas como apoio à revisão de escrita, à padronização e à formatação textual deste documento. 
+
+Na auditoria qualitativa da Q4, essas ferramentas foram usadas também para uma pré-classificação das justificativas, segundo o critério registrado antes da amostragem; cada uma das 50 classificações foi depois revisada caso a caso pelos autores, e é a classificação revisada que se apresenta no Capítulo~\ref{cap:resultados}. 
+
+As ferramentas não participaram da concepção da arquitetura nem da definição do experimento. Todo o conteúdo técnico e as ideias apresentadas são de inteira responsabilidade dos autores.

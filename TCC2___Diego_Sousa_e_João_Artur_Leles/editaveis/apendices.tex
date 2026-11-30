@@ -80,4 +80,124 @@ Este apêndice reúne as categorias da \textit{Common Weakness Enumeration} (CWE
 }
 {\centering\footnotesize Fonte: adaptado de \citeonline{mitrecwe}.\par}
 
+\chapter{\textit{Prompts} Montados para um Caso Real}
+\label{ap:prompt-real}
+
+Este apêndice mostra os dois \textit{prompts} exatamente como foram enviados ao modelo para um mesmo caso real da base, o arquivo \texttt{etag.go} do repositório \texttt{siyuan-note/siyuan}, com alerta de uso de SHA-1 (CWE-328) e gabarito seguro. A Seção~\ref{sec:prompt-real-baseline} traz o \textit{prompt} de controle, que recebe só o alerta e o código, e a Seção~\ref{sec:prompt-real-especialista} traz o especialista, que recebe também a ficha da CWE-328. As linhas longas foram quebradas para caber na página.
+
+\section{\textit{Prompt} de Controle (\textit{Baseline})}
+\label{sec:prompt-real-baseline}
+
+\begingroup\scriptsize
+\begin{verbatim}
+Atue como um analista de segurança de aplicações.
+
+Abaixo está um alerta emitido por uma ferramenta de análise estática sobre um
+trecho de código Go, junto com o código ao redor do ponto apontado. Decida se o
+alerta é um VERDADEIRO POSITIVO (VP) — descreve uma vulnerabilidade real neste
+código — ou um FALSO POSITIVO (FP) — o padrão foi sinalizado, mas neste
+contexto não constitui vulnerabilidade.
+
+ALERTA E CÓDIGO FONTE:
+Alerta Semgrep: go.lang.security.audit.crypto.use_of_weak_crypto.use-of-sha1
+Mensagem: Detected SHA1 hash algorithm which is considered insecure. SHA1 is not collision
+resistant and is therefore not suitable as a cryptographic signature. Use SHA256 or SHA3
+instead.
+Localização: linha 84
+
+--- CÓDIGO FONTE RELEVANTE ---
+
+[Arquivo: etag.go | Linhas 82 a 90]
+func CalSha1(b []byte, r io.Reader) ([]byte, error) {
+
+    h := sha1.New()
+    _, err := io.Copy(h, r)
+    if err != nil {
+        return nil, err
+    }
+    return h.Sum(b), nil
+}
+
+RESPONDA ESTRITAMENTE EM JSON, contendo duas chaves exatas:
+{"verdict": "VP" ou "FP", "reasoning": "Sua justificativa técnica e direta"}
+\end{verbatim}
+\endgroup
+
+\section{\textit{Prompt} Especialista}
+\label{sec:prompt-real-especialista}
+
+\begingroup\scriptsize
+\begin{verbatim}
+Atue como Arquiteto de Segurança Sênior especialista em Go (Golang).
+
+Abaixo está um alerta emitido por uma ferramenta de análise estática sobre um
+trecho de código Go, junto com o código ao redor do ponto apontado. Decida se o
+alerta é um VERDADEIRO POSITIVO (VP) — descreve uma vulnerabilidade real neste
+código — ou um FALSO POSITIVO (FP) — o padrão foi sinalizado, mas neste
+contexto não constitui vulnerabilidade.
+
+CAMADA 1 — DEFINIÇÃO DA FRAQUEZA (CWE-328)
+Uso de hash fraco: a função de hash empregada não atende às expectativas de segurança do
+contexto, seja por fragilidade do próprio algoritmo, seja por aplicá-lo de forma que quebra
+suas garantias (por exemplo, hash rápido e sem sal para senhas). Isso viabiliza ataques de
+pré-imagem, colisão ou tabela arco-íris mais eficientes que a força bruta.
+
+CAMADA 2 — HEURÍSTICA DE TRIAGEM EM GO
+Em Go, procurar por funções de hash de propósito geral - sha256.Sum256, sha512.Sum512, e as
+já quebradas md5.Sum/sha1.Sum - aplicadas a senhas ou segredos que exigem KDF com sal e
+custo (golang.org/x/crypto/bcrypt, scrypt, argon2). A mesma função em integridade de
+arquivo, endereçamento de conteúdo ou checksum não caracteriza a fraqueza.
+
+CAMADA 3 — PAR DE REFERÊNCIA (mesma API, contextos opostos)
+
+Exemplo de VERDADEIRO POSITIVO:
+```go
+func armazenarSenha(senha string) string {
+    // SHA-256 é rápido e sem sal: inadequado para armazenar senha
+    soma := sha256.Sum256([]byte(senha))
+    return hex.EncodeToString(soma[:])
+}
+```
+Por quê: sha256.Sum256 sobre senha: hash rápido, sem sal e sem fator de trabalho, permite
+ataque de dicionário e força bruta em GPU (o correto seria bcrypt/scrypt/argon2).
+
+Exemplo de FALSO POSITIVO:
+```go
+func idConteudo(dados []byte) string {
+    // integridade / endereçamento de conteúdo: SHA-256 é adequado
+    soma := sha256.Sum256(dados)
+    return hex.EncodeToString(soma[:])
+}
+```
+Por quê: sha256.Sum256 para integridade/identificação de conteúdo: a propriedade exigida é
+resistência a colisão, plenamente atendida por SHA-256.
+
+Decida pelo CONTEXTO em que a API é usada, não pelo reconhecimento da API: os
+dois exemplos acima usam a mesma construção e recebem vereditos opostos.
+
+ALERTA E CÓDIGO FONTE:
+Alerta Semgrep: go.lang.security.audit.crypto.use_of_weak_crypto.use-of-sha1
+Mensagem: Detected SHA1 hash algorithm which is considered insecure. SHA1 is not collision
+resistant and is therefore not suitable as a cryptographic signature. Use SHA256 or SHA3
+instead.
+Localização: linha 84
+
+--- CÓDIGO FONTE RELEVANTE ---
+
+[Arquivo: etag.go | Linhas 82 a 90]
+func CalSha1(b []byte, r io.Reader) ([]byte, error) {
+
+    h := sha1.New()
+    _, err := io.Copy(h, r)
+    if err != nil {
+        return nil, err
+    }
+    return h.Sum(b), nil
+}
+
+RESPONDA ESTRITAMENTE EM JSON, contendo duas chaves exatas:
+{"verdict": "VP" ou "FP", "reasoning": "Sua justificativa técnica e direta"}
+\end{verbatim}
+\endgroup
+
 \end{apendicesenv}
