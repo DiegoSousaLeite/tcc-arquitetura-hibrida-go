@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="pt-BR" data-register="paper">
+<head>
+<title>Roteiro do Diego · defesa do TCC 2</title>
+<link rel="stylesheet" href="kit.css" data-ve-kit>
+<style>
+html:root, html:root[data-register] { color-scheme:dark;
+  --bg:#101318; --surface:#181c23; --text:#e8eaed; --text-dim:#a3abb7; --accent:#79b8ff; --accent-dim:#79b8ff26;
+  --node-a:#79b8ff; --node-b:#5fd38d; --node-c:#c9a2ff;
+  --ok:#5fd38d; --ok-dim:#5fd38d26; --warn:#f2a65a; --warn-dim:#f2a65a26; --risk:#ff7b72; --risk-dim:#ff7b7226; --info:#79b8ff; --info-dim:#79b8ff26;
+  --border:rgba(255,255,255,.10); --border-bright:#a3abb7;
+  --dg: oklch(0.72 0.12 252); --jo: oklch(0.74 0.12 155);
+  --c-dir: oklch(0.29 0.045 55); --c-dir-b: oklch(0.76 0.13 60);
+  --c-obs: #1d222b; --c-obs-b: #66707e;
+  --c-ban: oklch(0.27 0.045 350); --c-ban-b: oklch(0.74 0.12 350); }
+html, body, main { background:#101318; color:#e8eaed; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+@page { size:A4; margin:0; }
+@media print { main { padding-top:14mm; padding-bottom:14mm; } }
+.mk { display:inline-block; width:.7em; height:.7em; margin-right:.45em; flex:none; }
+.mk-d { background:var(--dg); border-radius:50%; }
+.mk-j { background:var(--jo); }
+.bl-d { fill:var(--dg); } .bl-x { fill:#3a414c; }
+.frame > svg.ve-svg { min-width:720px; }
+.fig-in .frame > svg.ve-svg { min-width:880px; }
+.fig-in, .fig-in .frame { max-width:100%; overflow-x:auto; margin:var(--s-4) 0; }
+.aviso { border:1.5px solid var(--border-bright); border-radius:var(--r-2); padding:var(--s-4); margin:var(--s-5) 0; max-width:72ch; }
+.aviso p, .aviso ul { margin:var(--s-2) 0 0; }
+.check { list-style:none; padding:0; }
+.check li { padding-left:1.8em; position:relative; margin:var(--s-2) 0; }
+.check li::before { content:""; position:absolute; left:0; top:.25em; width:1em; height:1em; border:1.5px solid var(--text-dim); border-radius:3px; }
+.bloco { margin-top:var(--s-8); }
+.sl { padding-left:var(--s-4); margin:var(--s-6) 0 0; min-width:0; }
+.sl.d { border-left:3px solid var(--dg); }
+.sl h3 { display:flex; flex-wrap:wrap; align-items:baseline; gap:var(--s-2); margin:0 0 var(--s-2); break-after:avoid; }
+.sl .nn { font-variant-numeric:tabular-nums; min-width:1.6em; color:var(--text-dim); }
+.sl .tm { margin-left:auto; font-size:var(--t-small); color:var(--text-dim); font-variant-numeric:tabular-nums; white-space:nowrap; }
+.fala { max-width:72ch; margin:0 0 var(--s-2); }
+.passa { border-bottom:1.5px dashed var(--text-dim); }
+.direta, .obs, .banca { border-radius:var(--r-2); padding:var(--s-3) var(--s-4); margin:var(--s-3) 0; max-width:72ch; font-size:var(--t-small); break-inside:avoid; overflow-wrap:anywhere; }
+.direta { background:var(--c-dir); border:1.5px solid var(--c-dir-b); }
+.obs { background:var(--c-obs); border:1px solid var(--c-obs-b); }
+.banca { background:var(--c-ban); border:1px dashed var(--c-ban-b); }
+.direta p, .obs p, .banca p { margin:var(--s-1) 0 0; }
+.direta .chip, .lg-dir { background:var(--c-dir-b); color:#101318; border-color:var(--c-dir-b); }
+.obs .chip, .lg-obs { background:var(--c-obs-b); color:#101318; border-color:var(--c-obs-b); }
+.banca .chip, .lg-ban { background:var(--c-ban-b); color:#101318; border-color:var(--c-ban-b); }
+.corte { color:var(--text-dim); }
+.obs ul { margin:var(--s-1) 0; }
+.obs .tcc { color:var(--text-dim); }
+.conta { font-family:var(--font-mono, monospace); }
+.troca { margin:var(--s-3) 0 0; font-size:var(--t-small); font-weight:600; color:var(--text-dim); }
+.troca .mk { background:var(--jo); }
+.joao { display:flex; gap:var(--s-3); align-items:flex-start; margin:var(--s-6) 0 0; padding:var(--s-3) var(--s-4); border:1px dashed var(--jo); border-radius:var(--r-2); max-width:72ch; font-size:var(--t-small); break-inside:avoid; }
+.joao .mk { margin-top:.35em; }
+.joao p { margin:var(--s-1) 0 0; }
+.dim { color:var(--text-dim); }
+.legenda { display:grid; grid-template-columns:auto 1fr; gap:var(--s-2) var(--s-4); align-items:center; max-width:72ch; font-size:var(--t-small); margin:var(--s-4) 0; }
+.legenda .amostra { display:flex; align-items:center; gap:var(--s-2); white-space:nowrap; }
+</style>
+</head>
+<body><main>
+<header>
+<p class="eyebrow">Defesa do TCC 2 · só o Diego</p>
+<h1>Você apresenta 19 slides em quatro blocos, em cerca de <span class="num">16:30</span></h1>
+<p class="lead">Com as versões diretas, cai para cerca de 10:15. <b>Este roteiro é uma base.</b> Use as próprias palavras e garanta os números e a ideia de cada slide.</p>
+<p class="meta">Você abre a defesa, explica a esteira e os dois modos, apresenta a questão geral, a Q1 e a Q2, e explica por que o Semgrep detecta pouco.</p>
+</header>
+
+<figure>
+<div class="frame"><svg class="ve-svg" viewBox="0 0 800 150" aria-label="Seus quatro blocos ao longo da apresentação, entre os blocos do João">
+<rect class="bl-d" x="20.0" y="44" width="38.8" height="30" rx="2"/>
+<text class="ve-tag key" x="20.0" y="34">1–3</text>
+<text class="ve-tag" x="20.0" y="94">1:50</text>
+<rect class="bl-x" x="60.8" y="52" width="61.1" height="14" rx="2"/>
+<rect class="bl-d" x="123.9" y="44" width="142.7" height="30" rx="2"/>
+<text class="ve-tag key" x="123.9" y="34">7–14</text>
+<text class="ve-tag" x="123.9" y="94">6:30</text>
+<rect class="bl-x" x="268.5" y="52" width="49.9" height="14" rx="2"/>
+<rect class="bl-d" x="320.5" y="44" width="98.2" height="30" rx="2"/>
+<text class="ve-tag key" x="320.5" y="34">18–22</text>
+<text class="ve-tag" x="320.5" y="94">4:30</text>
+<rect class="bl-x" x="420.6" y="52" width="64.8" height="14" rx="2"/>
+<rect class="bl-d" x="487.4" y="44" width="79.6" height="30" rx="2"/>
+<text class="ve-tag key" x="487.4" y="34">26–28</text>
+<text class="ve-tag" x="487.4" y="94">3:40</text>
+<rect class="bl-x" x="569.0" y="52" width="135.3" height="14" rx="2"/>
+<line class="ve-axis" x1="20" y1="114" x2="710.0" y2="114"/>
+<line class="ve-axis" x1="20.0" y1="110" x2="20.0" y2="118"/>
+<text class="ve-axis-t" x="16.0" y="136">0</text>
+<line class="ve-axis" x1="131.3" y1="110" x2="131.3" y2="118"/>
+<text class="ve-axis-t" x="127.3" y="136">5</text>
+<line class="ve-axis" x1="242.6" y1="110" x2="242.6" y2="118"/>
+<text class="ve-axis-t" x="238.6" y="136">10</text>
+<line class="ve-axis" x1="353.9" y1="110" x2="353.9" y2="118"/>
+<text class="ve-axis-t" x="349.9" y="136">15</text>
+<line class="ve-axis" x1="465.2" y1="110" x2="465.2" y2="118"/>
+<text class="ve-axis-t" x="461.2" y="136">20</text>
+<line class="ve-axis" x1="576.5" y1="110" x2="576.5" y2="118"/>
+<text class="ve-axis-t" x="572.5" y="136">25</text>
+<line class="ve-axis" x1="687.7" y1="110" x2="687.7" y2="118"/>
+<text class="ve-axis-t" x="683.7" y="136">30</text>
+<text class="ve-tag" x="714.3" y="62">min</text>
+</svg></div>
+<figcaption><span class="fig-n">Fig. 1</span>Seus quatro blocos em azul. Os trechos cinza são do João, e o roteiro mostra a frase com que ele passa a palavra para você.</figcaption>
+</figure>
+
+<div class="aviso"><span class="chip warn">Para treinar</span>
+<ul class="check">
+<li>Cronometre cada um dos seus quatro blocos. A meta é ficar entre a versão direta e a completa, perto de 13 min no total.</li>
+<li>Ensaie as quatro entradas. Ouça a deixa do João e comece direto pela primeira frase do bloco.</li>
+<li>Explique o slide 13 sem ler, até sair natural. Feche com “o filtro é o produto, e a triagem é a régua”.</li>
+<li>Treine a cola de números abaixo. Fale só o número que importa e a conclusão.</li>
+<li>Revise as 10 respostas para a banca dos seus slides, nas caixas rosa.</li>
+<li>No dia, abra com “Bom dia a todos” e deixe o João fechar a apresentação.</li>
+</ul>
+</div>
+
+<section>
+<p class="ve-label caps">Legenda</p>
+<h2>Cada caixa tem um papel</h2>
+<div class="legenda">
+<span class="amostra"><span class="mk mk-d"></span><b>1 min → 35 s</b></span><span><b>Seu slide.</b> Barra azul à esquerda. O tempo é o da fala completa e, depois da seta, o da versão direta.</span>
+<span class="amostra"><span class="chip lg-dir">Versão direta</span></span><span><b>Caixa laranja.</b> A mesma fala, mais curta, para quando o tempo apertar.</span>
+<span class="amostra"><span class="chip lg-obs">Para quem fala</span></span><span><b>Caixa cinza.</b> O que lembrar sobre o slide e a seção do TCC. Não é para ler em voz alta.</span>
+<span class="amostra"><span class="chip lg-ban">Banca</span></span><span><b>Caixa rosa tracejada.</b> Resposta curta para uma pergunta provável.</span>
+<span class="amostra"><span class="mk mk-j"></span>João fala</span><span><b>Bloco do João.</b> Contorno verde tracejado, com a frase dele que é a sua deixa para entrar.</span>
+<span class="amostra"><span class="passa">Obrigado, João.</span></span><span><b>Frase de passagem.</b> Sublinhado tracejado.</span>
+</div>
+</section>
+
+<section>
+<p class="ve-label caps">Cola</p>
+<h2>Os números que você precisa ter na ponta da língua</h2>
+<div class="ve-table"><table>
+<thead><tr><th>Assunto</th><th>Números</th><th class="num">Slide</th></tr></thead>
+<tbody>
+<tr><td>Base</td><td>2.328 casos = 1.531 seguros + 797 vulneráveis. 9.113 entradas de Go na OSV.</td><td class="num">12</td></tr>
+<tr><td>Semgrep</td><td>827 com alerta = 808 seguros + 19 vulneráveis. 1.501 sem alerta = 723 seguros + 778 vulneráveis (injetados).</td><td class="num">13</td></tr>
+<tr><td>Questão geral</td><td>827 → 15 alertas. Redução de 98,2% a 98,7%. 16 de 19 verdadeiros descartados. gemma 78,5%, luna 66% a 70%.</td><td class="num">18</td></tr>
+<tr><td>Q1</td><td>qwen 116 → 12 alarmes falsos. McNemar 104 contra 5. gemma 127 → 173. Piora vem da CWE-327.</td><td class="num">19</td></tr>
+<tr><td>Q2 filtro</td><td>Locais descartam 11 a 16 dos 19. luna 7 a 10, mas mantém 240 a 269 alarmes falsos.</td><td class="num">20</td></tr>
+<tr><td>Pilha</td><td>98,2% de redução e 84,2% perdidos. gemini-2.5-pro no ZeroFalse 23%. Rican 45%.</td><td class="num">21</td></tr>
+<tr><td>Q2 triagem</td><td>Locais 4% a 7%. luna 17%, com raciocínio 33% a 39%. 51,4% com 44% de alarme nos seguros.</td><td class="num">22</td></tr>
+<tr><td>Detecção</td><td>18 de 690 = 2,6% (CWEs com regra). 19 de 797 = 2,4% (todas). Primeira coleta 11 de 257.</td><td class="num">26</td></tr>
+<tr><td>Hipóteses</td><td>H1 perdia 97 alertas. H2 Pro 0 em 5, CodeQL 3 de 47. H4 6,7% e 1,8%.</td><td class="num">26</td></tr>
+<tr><td>Arquivo marcado</td><td>226 casos lidos. 25% (CWE-22) e 48% (CWE-918) sem a operação perigosa.</td><td class="num">27</td></tr>
+<tr><td>ZeroFalse</td><td>F1 0,912 e 0,955 em Java. keycloak 19 alertas falsos. CodeQL 22,5% no IRIS. Quatro ferramentas 38,8%.</td><td class="num">28</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="bloco" id="b1">
+<p class="ve-label caps"><span class="mk mk-d"></span>Bloco 1 de 4 · slides 1 a 3 · 1:50 completo, 1:15 direto</p>
+<h2>Abertura</h2>
+<article class="sl d"><h3><span class="nn">1</span>Capa<span class="tm">30 s <span class="seta">→</span> 20 s</span></h3>
+<p class="fala">Bom dia a todos. Eu sou o Diego Sousa Leite e, junto com o João Artur, vamos apresentar o nosso Trabalho de Conclusão de Curso, "Triagem de Falsos Positivos de SAST com LLMs em Ecossistemas Cloud-Native, um estudo em Go", orientado pela professora Elaine Venson. Agradecemos à banca, professores André Barros e Glauco Pedrosa, pela presença. <span class="passa">Vamos revezar a apresentação, e eu começo pelo contexto.</span></p>
+<div class="direta"><span class="chip">Versão direta · 20 s</span><p>Bom dia. Eu sou o Diego Sousa Leite e, com o João Artur, vamos apresentar o nosso TCC, “Triagem de Falsos Positivos de SAST com LLMs em Ecossistemas Cloud-Native, um estudo em Go”, orientado pela professora Elaine Venson. Obrigado à banca, professores André Barros e Glauco Pedrosa. Vamos revezar, e eu começo.</p>
+</div>
+</article>
+<article class="sl d"><h3><span class="nn">2</span>Agenda<span class="tm">20 s <span class="seta">→</span> 10 s</span></h3>
+<p class="fala">A apresentação segue cinco partes. Começamos pelo problema e pelas questões de pesquisa, passamos pelos fundamentos, depois pela metodologia, chegamos aos resultados, que são a maior parte, e fechamos com as considerações finais.</p>
+<div class="direta"><span class="chip">Versão direta · 10 s</span><p>Passamos pelo problema, pelos fundamentos e pela metodologia, chegamos aos resultados, que são a maior parte, e fechamos com as considerações finais.</p>
+</div>
+</article>
+<article class="sl d"><h3><span class="nn">3</span>Contexto e problema<span class="tm">1 min <span class="seta">→</span> 45 s</span></h3>
+<p class="fala">A defesa padrão da indústria contra vulnerabilidades no código é a análise estática, o SAST, que examina o código sem executá-lo. Neste trabalho usamos o Semgrep. O problema é que essas ferramentas alarmam demais. O excesso de falsos positivos gera fadiga de alertas, e a equipe acaba abandonando a ferramenta, como mostrou Johnson e colegas.</p>
+<p class="fala">Esse problema tende a crescer, porque a IA generativa aumenta o volume de código a revisar e ainda reproduz trechos vulneráveis. E escolhemos Go porque é a linguagem predominante do ecossistema cloud-native, com ferramental de análise menos maduro e um modelo de concorrência difícil de analisar.</p>
+<p class="fala">A proposta é colocar um modelo de linguagem depois do analisador, para separar os alertas verdadeiros dos falsos. É uma arquitetura híbrida, simbólica e neural.</p>
+<div class="direta"><span class="chip">Versão direta · 45 s</span><p>A análise estática, o SAST, é a defesa padrão contra vulnerabilidades no código. Ela examina o código sem executá-lo, e aqui usamos o Semgrep. O problema é que essas ferramentas alarmam demais. O excesso de falsos positivos gera fadiga de alertas, e a equipe acaba abandonando a ferramenta, como mostraram Johnson e colegas. Escolhemos Go porque é a linguagem predominante do cloud-native, com ferramental de análise menos maduro e uma concorrência difícil de analisar. A proposta é pôr um modelo de linguagem depois do analisador, para separar os alertas verdadeiros dos falsos.</p>
+</div>
+<div class="obs"><span class="chip">Para quem fala</span> 
+O problema do trabalho é o excesso de alarme falso, e não a falta de detecção. Guarde isso, porque mais adiante os resultados mostram que a detecção também é um limite, e essa virada é o ponto forte da defesa.
+<ul><li>Johnson e colegas (2013) é o estudo "Why don't software developers use static analysis tools to find bugs?". A conclusão é que o excesso de falsos positivos afasta os desenvolvedores da ferramenta.</li></ul>
+<p class="tcc">No TCC · Seções 1.1 e 1.2.</p></div>
+</article>
+<p class="troca troca-j"><span class="mk"></span>passa para João · <span class="passa">Para mostrar as perguntas que guiaram o trabalho, passo a palavra para o João.</span></p>
+</section><div class="joao"><span class="mk mk-j"></span><div><b>João fala · slides 4 a 6 · Questões e fundamentos</b> <span class="dim">· 2:50</span>
+<p>Sua deixa para entrar. Ele termina com <span class="passa">Agora o Diego mostra a esteira que executa esse experimento.</span></p></div></div><section class="bloco" id="b3">
+<p class="ve-label caps"><span class="mk mk-d"></span>Bloco 2 de 4 · slides 7 a 14 · 6:30 completo, 4:05 direto</p>
+<h2>Esteira, prompts, base e modos</h2>
+<article class="sl d"><h3><span class="nn">7</span>A esteira em quatro fases<span class="tm">50 s <span class="seta">→</span> 35 s</span></h3>
+<p class="fala"><span class="passa">Obrigado, João.</span> A esteira parte de um commit histórico de um projeto Go. Na fase 1, o Semgrep analisa o código e gera os alertas. Na fase 2, um middleware recorta a função Go que contém o alerta. Na fase 3, montamos o prompt, baseline ou especialista. Na fase 4, o modelo responde em JSON com a justificativa e o veredito, verdadeiro ou falso positivo, e daí sai a decisão de bloquear ou aprovar.</p>
+<p class="fala">O Semgrep aponta uma linha, mas o modelo precisa de contexto para julgar. O ideal seria mostrar o caminho do dado até essa linha, que é o que o ZeroFalse faz. Aqui o alerta não traz esse caminho, nem quando pedimos à ferramenta que o registrasse. Então a fase 2 recorta a função que contém a linha. Mais adiante vamos ver que testamos ferramentas que seguem esse caminho entre arquivos, e elas quase não detectaram nada a mais.</p>
+<p class="fala">A fase 5, de auditoria, existe só no experimento. Ela cruza cada veredito com o gabarito e gera as métricas.</p>
+<div class="direta"><span class="chip">Versão direta · 35 s</span><p>Obrigado, João. A esteira tem quatro fases. O Semgrep analisa o código e gera os alertas. Depois recortamos a função Go que contém o alerta, montamos o prompt, e o modelo responde em JSON com o veredito e a justificativa. O ideal seria entregar o caminho do dado até a linha, como faz o ZeroFalse, mas o Semgrep não traz esse caminho. Por isso entregamos a função inteira. Uma quinta fase, só do experimento, compara cada veredito com o gabarito.</p>
+</div>
+<div class="obs"><span class="chip">Para quem fala</span> 
+<ul>
+  <li>O Semgrep gera um relatório SARIF. Cada alerta traz só o identificador da regra, e a CWE fica na descrição da regra, em outra parte do mesmo relatório. A esteira procura a regra pelo identificador para saber a CWE (Figura 4).</li>
+  <li>"Caminho do dado" é a trilha de onde a entrada vem até a linha perigosa (análise de <i>taint</i>). O Semgrep gratuito não devolveu essa trilha, por isso entregamos a função inteira.</li>
+  <li>As ferramentas "que seguem o caminho entre arquivos" são o Semgrep Pro e o CodeQL, que voltam na H2 (slide 26).</li>
+</ul>
+<p class="tcc">No TCC · Seção 3.2 e subseções 3.2.1 a 3.2.4.</p></div>
+</article>
+<article class="sl d"><h3><span class="nn">8</span>Os dois prompts<span class="tm">50 s <span class="seta">→</span> 30 s</span></h3>
+<p class="fala">Comparamos dois prompts. O baseline é o controle. O modelo recebe uma instrução genérica de segurança, o código da função e o alerta, sem CWE, sem definição e sem exemplos.</p>
+<p class="fala">O especialista recebe o mesmo material e mais a ficha da CWE, com três camadas. A primeira é a definição da fraqueza e as condições para ela ser explorada. A segunda é a heurística, isto é, a regra prática de como reconhecer essa fraqueza em Go. A terceira é um par de exemplos da mesma construção, um vulnerável e um seguro. São 15 fichas, mais uma genérica, escritas por CWE antes da primeira execução e sem olhar as amostras.</p>
+<div class="direta"><span class="chip">Versão direta · 30 s</span><p>Comparamos dois prompts. O baseline é o controle, com uma instrução genérica de segurança, o alerta e o código. O especialista recebe o mesmo e mais a ficha da CWE, em três camadas. A definição da fraqueza, uma regra prática para reconhecê-la em Go e um par de exemplos, um vulnerável e um seguro. São 15 fichas mais uma genérica, escritas antes da primeira execução e sem olhar as amostras.</p>
+</div>
+<div class="obs"><span class="chip">Para quem fala</span> 
+<ul>
+  <li>Os rótulos do slide são <b>Papel</b> (a primeira linha, que diz ao modelo que ele é um analista de segurança) e <b>Dados</b> (o resto do prompt). Não chame de System e User, porque o prompt vai como uma mensagem só.</li>
+  <li>A única diferença entre os dois prompts é a ficha. Por isso, comparar baseline e especialista mede o efeito da ficha (Q1).</li>
+  <li>"Sem olhar as amostras" importa porque evita escrever a ficha sob medida para os casos testados.</li>
+</ul>
+<p class="tcc">No TCC · Seção 3.3, Figuras 5, 6 e 7, e Apêndice C com os dois prompts preenchidos.</p></div>
+</article>
+<article class="sl d"><h3><span class="nn">9</span>Um prompt baseline completo<span class="tm">30 s <span class="seta">→</span> 20 s</span></h3>
+<p class="fala">Este é um prompt real, exatamente como foi enviado. É um alerta de SHA-1 num arquivo chamado etag.go, do projeto siyuan, e o gabarito diz que o caso é seguro. O baseline tem só três partes, a instrução, o alerta com o código e o formato da resposta em JSON.</p>
+<div class="direta"><span class="chip">Versão direta · 20 s</span><p>Este é um prompt real, como foi enviado. Um alerta de SHA-1 no arquivo etag.go, do projeto siyuan, que o gabarito diz ser seguro. O baseline tem só a instrução, o alerta com o código e o formato da resposta.</p>
+</div>
+</article>
+<article class="sl d"><h3><span class="nn">10</span>Um prompt especialista completo<span class="tm">40 s <span class="seta">→</span> 20 s</span></h3>
+<p class="fala">O mesmo caso no especialista. Muda a primeira linha, e entra a ficha da CWE-328 entre a instrução e o alerta. A camada 2 diz que hash rápido é problema quando protege senha, e não quando serve para integridade ou identificação de conteúdo. A camada 3 mostra o mesmo sha256 em dois contextos opostos, um guardando senha, que é vulnerável, e outro identificando conteúdo, que é seguro. A ideia é o modelo decidir pelo uso da função, e não pelo nome do algoritmo.</p>
+<div class="direta"><span class="chip">Versão direta · 20 s</span><p>No especialista, entra a ficha da CWE-328. Ela diz que hash rápido é problema quando protege senha, e não quando identifica conteúdo, e mostra o mesmo sha256 nos dois usos. A ideia é o modelo decidir pelo uso da função, e não pelo nome do algoritmo.</p>
+</div>
+<div class="obs"><span class="chip">Para quem fala</span> 
+CWE-328 é o uso de hash fraco. O exemplo mostra o objetivo da ficha inteira, que é o modelo olhar para que a função serve, e não para o nome do algoritmo. Esse mesmo caso está no Apêndice C do TCC.</div>
+<div class="banca"><span class="chip warn">Banca</span> "O que é sal, e KDF?" Sal é um valor aleatório somado à senha antes do hash, para que senhas iguais gerem hashes diferentes. KDF é uma função de derivação de chave, como bcrypt ou argon2, feita para ser lenta e ter custo ajustável.</div>
+</article>
+<article class="sl d"><h3><span class="nn">11</span>O mesmo alerta nos dois prompts<span class="tm">50 s <span class="seta">→</span> 25 s</span></h3>
+<p class="fala">E aqui o que cada prompt respondeu. Nessa função, o SHA-1 só gera a impressão digital do conteúdo de um arquivo, o ETag, que o navegador usa para saber se o arquivo mudou. Não há segredo nenhum.</p>
+<p class="fala">O baseline errou. Disse que é vulnerável e praticamente repetiu a mensagem do alerta. O especialista acertou. Usou o critério da ficha, viu que a função não protege senha e descartou o alerta. Esse contraste, repetir o alerta ou aplicar o critério, volta na Q4.</p>
+<div class="direta"><span class="chip">Versão direta · 25 s</span><p>E o resultado. Aqui o SHA-1 só gera a impressão digital de um arquivo, para o navegador saber se ele mudou. Não há segredo. O baseline errou e praticamente repetiu a mensagem do alerta. O especialista aplicou o critério da ficha e descartou o alerta. Esse contraste, repetir o alerta ou aplicar o critério, volta na Q4.</p>
+</div>
+<div class="obs"><span class="chip">Para quem fala</span> 
+Este slide prepara a Q4, que o João apresenta no slide 24. Lá aparece que repetir a mensagem do alerta é um dos erros mais comuns. Vale frisar a frase "repetir o alerta ou aplicar o critério".</div>
+</article>
+<article class="sl d"><h3><span class="nn">12</span>Base de validação<span class="tm">1 min <span class="seta">→</span> 35 s</span></h3>
+<p class="fala">A base tem 2.328 casos reais, todos com a resposta certa conhecida, que é o que chamamos de gabarito. São 1.531 casos seguros, que são os falsos positivos do SastBench, filtrado só para Go, mais a versão corrigida de cada CVE. E 797 casos vulneráveis, de CVEs de projetos Go. Varremos todas as 9.113 entradas de Go da base OSV.</p>
+<p class="fala">Os vulneráveis vêm de duas trilhas. A ouro parte de casos já curados pelo SastBench, e a prata vem direto da OSV.dev, com mais cobertura e menos curadoria. O procedimento é o mesmo do CVEfixes e do BigVul. A CVE leva ao commit de correção, o arquivo antes da correção é marcado como vulnerável e o arquivo depois, como seguro.</p>
+<p class="fala">Um ponto que vai pesar nos resultados é que a marcação vale para o arquivo inteiro que a correção alterou, enquanto o modelo recebe só a função.</p>
+<div class="direta"><span class="chip">Versão direta · 35 s</span><p>A base tem 2.328 casos reais com gabarito. São 1.531 seguros, que vêm do SastBench filtrado para Go e das versões corrigidas, e 797 vulneráveis, de CVEs de projetos Go. Varremos todas as 9.113 entradas de Go da base OSV. A CVE leva ao commit de correção. O arquivo antes da correção é marcado como vulnerável, e o de depois, como seguro. Guardem isto. A marcação vale para o arquivo inteiro, mas o modelo recebe só a função.</p>
+</div>
+<div class="obs"><span class="chip">Para quem fala</span> 
+<p class="conta">2.328 casos = 1.531 seguros + 797 vulneráveis</p>
+<ul>
+  <li>"Varremos todas as 9.113 entradas" responde de antemão à pergunta "por que não pegaram mais vulneráveis?". Não havia mais em Go.</li>
+  <li>A última frase (marcação por arquivo) é a semente do slide 27. Diga com calma, porque vai ser retomada.</li>
+</ul>
+<p class="tcc">No TCC · Seção 3.4.1.</p></div>
+<div class="banca"><span class="chip warn">Banca</span> "O que é o gabarito?" A resposta certa de cada caso, ou seja, vulnerável ou seguro, a CWE e o arquivo. Foi montado antes de rodar o Semgrep e serve para medir as duas coisas, se o Semgrep detectou e se o modelo acertou.</div>
+</article>
+<article class="sl d"><h3><span class="nn">13</span>Dois modos de execução<span class="tm">1 min <span class="seta">→</span> 45 s</span></h3>
+<p class="fala">A esteira roda de dois modos. Os 2.328 casos passam pelo Semgrep. Em 827 ele emite alerta na CWE do caso, e esses seguem pelas fases até o modelo. Esse é o modo de filtro, que é como o sistema funcionaria de verdade. O modelo só vê o que o Semgrep alertou.</p>
+<p class="fala">Nos outros 1.501 casos o Semgrep não alerta. Os 723 seguros ficam de fora nos dois modos. Os 778 vulneráveis, no filtro, param aqui, e o modelo nunca os vê. No modo de triagem, eles entram na esteira, e por isso os chamamos de injetados. A triagem não existiria em produção, porque sem gabarito não há como saber onde olhar. Ela é um instrumento de medida, que permite saber quanto o modelo reconhece dos vulneráveis que o analisador perdeu.</p>
+<div class="direta"><span class="chip">Versão direta · 45 s</span><p>A esteira roda de dois modos. Os 2.328 casos passam pelo Semgrep, e ele alerta em 827. No modo de filtro, só esses 827 chegam ao modelo. É como o sistema funcionaria de verdade. Nos outros 1.501 não há alerta. Os 723 seguros ficam de fora nos dois modos. Os 778 vulneráveis o modelo nunca vê no filtro. No modo de triagem, eles entram também, e os chamamos de injetados. A triagem simula um Semgrep que tivesse apontado todos os vulneráveis. Ela não existe em produção. É um instrumento de medida, que mostra quanto o modelo reconhece do que o analisador perdeu.</p>
+</div>
+<figure class="fig-in">
+<div class="frame"><svg class="ve-svg" viewBox="0 0 1000 290" aria-label="Os 2.328 casos passam pelo Semgrep. 827 têm alerta e chegam ao modelo nos dois modos. Dos 1.501 sem alerta, os 778 vulneráveis entram só na triagem e os 723 seguros ficam de fora">
+<path class="ve-e" d="M230 150 L338 150"/>
+<path class="ve-e" d="M405 128 L405 82 L548 82"/>
+<path class="ve-e" d="M405 172 L405 196 L548 196"/>
+<path class="ve-e" d="M405 196 L405 252 L548 252"/>
+<path class="ve-e is-hot" d="M750 82 L915 82 L915 132"/>
+<path class="ve-e is-async" d="M750 196 L915 196 L915 172"/>
+<text class="ve-el" x="284" y="140">analisa</text>
+<text class="ve-el" x="415" y="72">alerta</text>
+<text class="ve-el" x="470" y="186">sem alerta</text>
+<text class="ve-el r" x="764" y="72">filtro e triagem</text>
+<text class="ve-el r" x="764" y="216">só triagem</text>
+<g class="ve-n"><rect class="sh" x="20" y="118" width="210" height="64"/><text x="125" y="142">2.328 casos</text><text class="sub" x="125" y="162">1.531 seg · 797 vul</text></g>
+<g class="ve-n"><rect class="sh" x="340" y="128" width="130" height="44"/><text x="405" y="150">Semgrep</text></g>
+<g class="ve-n is-key"><rect class="sh" x="550" y="56" width="200" height="52"/><text x="650" y="76">827 com alerta</text><text class="sub" x="650" y="95">808 seg · 19 vul</text></g>
+<g class="ve-n"><rect class="sh" x="550" y="176" width="200" height="40"/><text x="650" y="196">778 vulneráveis</text></g>
+<g class="ve-n is-gone"><rect class="sh" x="550" y="232" width="200" height="40"/><text x="650" y="252">723 seguros · fora</text></g>
+<text class="ve-tag key" x="550" y="160">injetados</text>
+<g class="ve-n is-key"><rect class="sh" x="850" y="134" width="130" height="36"/><text x="915" y="152">modelo</text></g>
+</svg></div>
+<figcaption><span class="fig-n">Fig. 2</span>O filtro entrega ao modelo só os 827 alertas, e a triagem soma os 778 vulneráveis que o Semgrep perdeu.</figcaption>
+</figure>
+
+<div class="obs"><span class="chip">Para quem fala</span> <b class="sub-cab">O slide mais importante da metodologia.</b> 
+Cada modo responde a uma pergunta diferente. O <b>filtro</b> mede o que a arquitetura entrega na prática. A <b>triagem</b> simula um Semgrep que tivesse apontado todos os vulneráveis e mede como o modelo se sairia se recebesse todos eles.
+
+<ul>
+  <li><b>Por que a triagem existe.</b> No filtro chegam só 19 vulneráveis, e cada um vale mais de 5 pontos de recall. Com tão poucos, não dá para medir se o modelo reconhece vulnerabilidade. A triagem leva essa conta de 19 para 797.</li>
+  <li><b>Por que só os vulneráveis são injetados.</b> O procedimento é o mesmo do SastBench. Os seguros vêm do alarme falso do analisador, e os vulneráveis vêm da localização dada pela CVE.</li>
+  <li><b>De onde vem o ponto do código de um injetado.</b> Como não há alerta, o ponto vem do gabarito, que é o início da função alterada pela correção.</li>
+  <li><b>Frase para guardar.</b> O filtro é o produto, e a triagem é a régua. Os dois separam os dois limites do slide 30, o do analisador e o do modelo.</li>
+</ul>
+<p class="tcc">No TCC · Seção 3.4.3, e a comparação dos resultados na Seção 4.4.3 (a distância entre os modos).</p></div>
+<div class="banca"><span class="chip warn">Banca</span> "Se a triagem não existe em produção, para que serve?" Para separar onde está o limite. Ela mostra que, mesmo recebendo os vulneráveis que o Semgrep perdeu, o modelo reconhece poucos. Então o problema não é só o analisador não alertar.</div>
+</article>
+<article class="sl d"><h3><span class="nn">14</span>O que o modelo recebe em cada modo<span class="tm">50 s <span class="seta">→</span> 35 s</span></h3>
+<p class="fala">No filtro, o modelo recebe a regra, a mensagem e a linha do alerta, junto com o código da função. Na triagem, esses três campos saem de todos os casos, inclusive dos que vieram de alerta. Um caso injetado não tem alerta, e se só ele chegasse sem esses campos, o modelo poderia decidir pela origem do caso, e não pelo código.</p>
+<p class="fala">Há mais dois cuidados. Os 19 vulneráveis que o Semgrep detectou entram também na triagem, no mesmo formato dos injetados, e funcionam como grupo de controle. E a pergunta passa a ser direta, "decida se o código contém a fraqueza", já que um caso sem alerta não tem alerta a validar.</p>
+<div class="direta"><span class="chip">Versão direta · 35 s</span><p>No filtro, o modelo recebe a regra, a mensagem e a linha do alerta, mais a função. Na triagem, esses três campos saem de todos os casos. Se só os injetados viessem sem alerta, o modelo poderia decidir pela origem do caso, e não pelo código. Os 19 vulneráveis detectados entram nos dois modos, como grupo de controle. E a pergunta vira direta, se o código contém a fraqueza, porque um caso sem alerta não tem alerta a validar.</p>
+</div>
+<div class="obs"><span class="chip">Para quem fala</span> 
+São três cuidados para a triagem ser justa.
+<ul>
+  <li><b>Tirar os campos do alerta de todos.</b> Se só os injetados viessem sem alerta, o modelo poderia aprender "sem alerta é vulnerável" e acertar pela origem, sem ler o código.</li>
+  <li><b>Grupo de controle.</b> Os 19 detectados aparecem nos dois modos. Comparar o acerto neles com o acerto nos injetados mostra se a injeção favoreceu o resultado.</li>
+  <li><b>Pergunta direta.</b> No filtro a pergunta é "este alerta é verdadeiro ou falso?". Na triagem é "este código contém a fraqueza?". O resto do prompt é igual (Tabela 1 do TCC).</li>
+  <li>Isso também prepara o slide 19. Sem a mensagem do alerta, o baseline caiu de 8 para 0 acertos nos 19, o que mostra quanto ele lia a mensagem.</li>
+</ul>
+<p class="tcc">No TCC · Seções 3.4.3 (cuidados) e 3.4.4 (enquadramento da pergunta, com a Tabela 1).</p></div>
+</article>
+<p class="troca troca-j"><span class="mk"></span>passa para João · <span class="passa">Com os modos definidos, o João apresenta como medimos cada resultado.</span></p>
+</section><div class="joao"><span class="mk mk-j"></span><div><b>João fala · slides 15 a 17 · Métricas e ponto de partida</b> <span class="dim">· 2:20</span>
+<p>Sua deixa para entrar. Ele termina com <span class="passa">Com esse ponto de partida, o Diego apresenta as respostas da questão geral, da Q1 e da Q2.</span></p></div></div><section class="bloco" id="b5">
+<p class="ve-label caps"><span class="mk mk-d"></span>Bloco 3 de 4 · slides 18 a 22 · 4:30 completo, 3:00 direto</p>
+<h2>Questão geral, Q1 e Q2</h2>
+<article class="sl d"><h3><span class="nn">18</span>Questão geral<span class="tm">50 s <span class="seta">→</span> 30 s</span></h3>
+<p class="fala"><span class="passa">Obrigado, João.</span> A resposta à questão geral é usar o modelo como filtro depois do analisador. Com o qwen e o especialista, a pilha cai de 827 para 15 alertas, e a redução ficou entre 98,2% e 98,7% em quatro rodadas, com três populações e dois contextos diferentes.</p>
+<p class="fala">Mas esse número sozinho engana. Um modelo que descartasse tudo teria 100%. O preço está no vermelho, 16 dos 19 alertas verdadeiros também foram descartados, e a Q2 trata disso. E o resultado é específico desse modelo. Nas mesmas condições, o gemma descarta 78,5% e o luna de 66% a 70%.</p>
+<div class="direta"><span class="chip">Versão direta · 30 s</span><p>Obrigado, João. Como filtro, o modelo reduz muito a pilha. Com o qwen e o especialista, ela cai de 827 para 15 alertas, uma redução entre 98,2% e 98,7% em quatro rodadas. Mas esse número sozinho engana, porque descartar tudo daria 100%. O preço está em vermelho. 16 dos 19 alertas verdadeiros foram descartados junto. E isso é do qwen. O gemma descarta 78,5%, e o luna, de 66% a 70%.</p>
+</div>
+<div class="obs"><span class="chip">Para quem fala</span> 
+A mensagem do slide é "reduz muito, mas a redução sozinha não prova nada". Diga a frase do modelo que descarta tudo devagar, porque ela abre a Q2 e o slide 21.
+<p class="tcc">No TCC · Seção 4.2.</p></div>
+</article>
+<article class="sl d"><h3><span class="nn">19</span>Q1 · O efeito da ficha<span class="tm">1 min <span class="seta">→</span> 40 s</span></h3>
+<p class="fala">A Q1 pergunta se o enriquecimento semântico, que é a ficha, melhora a precisão. A resposta é que depende do modelo. No qwen, a ficha derrubou os alarmes falsos de 116 para 12. No gemma, aumentou de 127 para 173. No luna, não houve diferença estável entre as duas execuções.</p>
+<p class="fala">Para comparar os prompts usamos o teste de McNemar. Como os dois avaliam os mesmos casos, o teste olha só onde eles discordam. No qwen, foram 104 casos em que só o especialista acertou contra 5 em que só o baseline acertou. O p é a chance de uma divisão tão desigual surgir por acaso, e abaixo de 0,05 a diferença é significativa.</p>
+<p class="fala">A piora do gemma e do luna se concentra na CWE-327. A ficha dessa CWE fala de hash fraco em senha, mas os alertas são de TLS sem versão mínima, e o modelo mistura os dois perigos. No luna, os alarmes nessa CWE quase triplicam. Então não é a ficha em si que atrapalha, é uma ficha que descreve outra fraqueza.</p>
+<div class="direta"><span class="chip">Versão direta · 40 s</span><p>A Q1 pergunta se a ficha melhora a precisão. Depende do modelo. No qwen, os alarmes falsos caíram de 116 para 12, com diferença significativa pelo McNemar, 104 casos em que só o especialista acertou contra 5 do baseline. No gemma, subiram de 127 para 173. No luna, não houve diferença estável. A piora do gemma e do luna vem da CWE-327. A ficha fala de hash fraco em senha, mas os alertas são de TLS sem versão mínima. O problema não é a ficha, é uma ficha que descreve outra fraqueza.</p>
+<p class="corte"><b>Onde cortar.</b> tire a explicação do McNemar e diga só "a diferença é significativa no qwen e no gemma".</p>
+</div>
+<div class="obs"><span class="chip">Para quem fala</span> 
+<ul>
+  <li>CWE-327 é "algoritmo criptográfico fraco". A ficha falava de hash em senha, mas os alertas eram de TLS sem versão mínima. É uma ficha que não descreve o alerta.</li>
+  <li>A Rodada 7 testou fichas escritas por regra do Semgrep, e a ficha por CWE venceu na maioria dos cenários (Seção 4.3.4).</li>
+</ul>
+<p class="tcc">No TCC · Seções 4.3.1 e 4.3.2 (o baseline como controle).</p></div>
+<div class="banca"><span class="chip warn">Banca</span> "O baseline é um controle justo?" Não totalmente. No filtro, o baseline lia a fraqueza na mensagem do alerta. Quando tiramos a mensagem, na triagem, ele caiu de 8 para 0 acertos nos 19 vulneráveis. Por isso a vantagem real da ficha tende a ser maior que a medida.</div>
+</article>
+<article class="sl d"><h3><span class="nn">20</span>Q2 · No filtro<span class="tm">50 s <span class="seta">→</span> 30 s</span></h3>
+<p class="fala">A Q2 pergunta se a arquitetura reduz falsos positivos sem introduzir falsos negativos. No filtro, os vulneráveis vão junto com o ruído. Os modelos locais descartam de 11 a 16 dos 19 vulneráveis. O luna descarta menos, de 7 a 10, mas mantém de 240 a 269 alarmes falsos, contra 12 do especialista do qwen.</p>
+<p class="fala">Com só 19 vulneráveis, recall e MCC oscilam muito. O especialista do luna, rodado duas vezes, foi de 52,6% para 63,2% de recall com 2 casos de diferença. O que se sustenta são os alarmes falsos, medidos sobre 808 alertas.</p>
+<div class="direta"><span class="chip">Versão direta · 30 s</span><p>Na Q2, no filtro, os vulneráveis vão junto com o ruído. Os locais descartam de 11 a 16 dos 19. O luna descarta menos, de 7 a 10, mas mantém de 240 a 269 alarmes falsos, contra 12 do qwen. Com só 19 vulneráveis, o recall oscila muito, e dois casos mudam 10 pontos. O que se sustenta são os alarmes falsos, medidos sobre 808 alertas.</p>
+</div>
+<div class="obs"><span class="chip">Para quem fala</span> 
+A mensagem é que, no filtro, só o lado dos alarmes falsos é firme. O lado dos vulneráveis tem só 19 casos, e 2 casos mudam o recall em mais de 10 pontos.
+<p class="tcc">No TCC · Seção 4.4.1.</p></div>
+</article>
+<article class="sl d"><h3><span class="nn">21</span>A pilha encolhe porque o modelo descarta quase tudo<span class="tm">1 min <span class="seta">→</span> 45 s</span></h3>
+<p class="fala">Este gráfico mostra o qwen no plano entre a redução da pilha e os vulneráveis perdidos. O canto de cima à direita é um classificador que descarta tudo. O especialista fica perto desse canto, com 98,2% de redução e 84,2% de vulneráveis perdidos.</p>
+<p class="fala">A ficha não fez o modelo entender melhor o código. Se fizesse, ele acertaria mais nos dois lados. O que ela fez foi mudar o quanto o modelo exige para dizer "vulnerável". No qwen, ela o deixou cético. E isso não é limitação de modelo pequeno. No ZeroFalse, o gemini-2.5-pro, um modelo de topo de linha, teve precisão perfeita em dados reais, mas reconheceu só 23% dos vulneráveis.</p>
+<p class="fala">O comercial erra para o lado oposto. Fica desconfiado e mantém cerca de um terço dos alarmes falsos, pelo mesmo mecanismo. Para dar uma referência, o Rican, que garante nunca descartar um alarme verdadeiro, remove 45% dos alarmes. O nosso filtro remove 98%, mas perde 16 de 19. São duas escolhas opostas entre remover alertas e não perder vulnerabilidades.</p>
+<div class="direta"><span class="chip">Versão direta · 45 s</span><p>Este gráfico explica o porquê. O canto de cima à direita é um classificador que descarta tudo, e o especialista do qwen fica perto dele, com 98,2% de redução e 84,2% dos vulneráveis perdidos. A ficha não fez o modelo entender melhor o código. Se fizesse, ele acertaria mais nos dois lados. Ela mudou o quanto ele exige para dizer “vulnerável”, e o deixou cético. O comercial erra para o lado oposto e mantém um terço dos alarmes falsos. E não é limite de modelo pequeno. No ZeroFalse, o gemini-2.5-pro reconheceu só 23% dos vulneráveis em dados reais.</p>
+<p class="corte"><b>Onde cortar.</b> tire o Rican.</p>
+</div>
+<div class="obs"><span class="chip">Para quem fala</span> <b class="sub-cab">Conceito difícil.</b> 
+Pense numa régua de exigência. Um modelo que entende melhor acerta mais seguros <b>e</b> mais vulneráveis ao mesmo tempo. Um modelo que só mudou a exigência troca um erro pelo outro. O qwen com ficha ficou exigente demais e descarta quase tudo. O luna ficou pouco exigente e mantém muito alarme falso.
+<ul>
+  <li>Eixo horizontal é a TRA (quanto descartou). Eixo vertical é a taxa de falsos negativos (quantos vulneráveis perdeu).</li>
+  <li>84,2% de perdidos são os 16 de 19.</li>
+</ul>
+<p class="tcc">No TCC · Seções 4.10.2 (supressão excessiva) e 4.10.3 (Rican).</p></div>
+<div class="banca"><span class="chip warn">Banca</span> "Como o Rican funciona?" Ele executa o programa até o ponto do alarme. Só se aplica aos alarmes em que o defeito acontece ou não do mesmo jeito em cada caminho, qualquer que seja a entrada. Nesses, se o defeito não aparece, o alarme é falso com garantia. As linguagens e os dados são diferentes dos nossos, então a comparação é só da forma da escolha.</div>
+</article>
+<article class="sl d"><h3><span class="nn">22</span>Q2 · Na triagem<span class="tm">50 s <span class="seta">→</span> 35 s</span></h3>
+<p class="fala">Na triagem, a pergunta é quanto dos 778 vulneráveis que o Semgrep perdeu o modelo reconhece quando recebe o código direto. Os locais reconhecem de 4,3% a 7,4%. O luna sem raciocínio, cerca de 17%. Com raciocínio, de 33% a 39%.</p>
+<p class="fala">O maior valor, 51,4%, é do baseline do luna com raciocínio alto, mas ele alarma em 44% dos casos seguros. E esses números são otimistas. Sem alerta, a CWE e o trecho vêm do gabarito, e em produção esses casos nem chegariam ao modelo. Mesmo na configuração que mais recupera, metade do que o Semgrep perdeu continua perdida.</p>
+<div class="direta"><span class="chip">Versão direta · 35 s</span><p>Na triagem, a pergunta é quanto dos 778 vulneráveis perdidos o modelo reconhece. Os locais, de 4% a 7%. O luna sem raciocínio, cerca de 17%, e com raciocínio, de 33% a 39%. O maior valor, 51%, vem junto com alarme em 44% dos seguros. E esses números são otimistas, porque a CWE e a função vêm do gabarito. Mesmo no melhor caso, metade do que o Semgrep perdeu continua perdida.</p>
+</div>
+<div class="obs"><span class="chip">Para quem fala</span> 
+<ul>
+  <li>Nos injetados só faz sentido o recall, porque todos são vulneráveis. Por isso o 51,4% precisa vir junto dos 44% de alarme nos seguros, que mostram que ele marca quase tudo.</li>
+  <li>"Otimistas" porque o modelo recebe a CWE e a função certa, que vêm do gabarito. Ele já sabe o que procurar e onde.</li>
+</ul>
+<p class="tcc">No TCC · Seções 4.4.2 e 4.4.3.</p></div>
+</article>
+<p class="troca troca-j"><span class="mk"></span>passa para João · <span class="passa">O João segue com a Q3 e a Q4.</span></p>
+</section><div class="joao"><span class="mk mk-j"></span><div><b>João fala · slides 23 a 25 · Q3, Q4 e troca de modelo</b> <span class="dim">· 3:00</span>
+<p>Sua deixa para entrar. Ele termina com <span class="passa">Até aqui vimos o que acontece com o modelo. Falta entender por que o Semgrep detecta tão pouco, e isso o Diego explica.</span></p></div></div><section class="bloco" id="b7">
+<p class="ve-label caps"><span class="mk mk-d"></span>Bloco 4 de 4 · slides 26 a 28 · 3:40 completo, 1:55 direto</p>
+<h2>Por que o Semgrep detecta pouco</h2>
+<article class="sl d"><h3><span class="nn">26</span>Por que o Semgrep detecta tão pouco<span class="tm">1 min 10 s <span class="seta">→</span> 30 s</span></h3>
+<p class="fala"><span class="passa">Obrigado, João.</span> O Semgrep detectou 18 de 690 vulneráveis nas CWEs que têm regra para Go, 2,6%, ou 19 de 797 contando todas. E coletar mais não ajudou. A primeira coleta deu 11 de 257, 4,28%, e ampliá-la para a OSV inteira baixou a taxa. Por isso testamos quatro hipóteses.</p>
+<p class="fala">A H1 era o conjunto de regras errado, mas o conjunto específico para Go tem menos regras que o p/default e deixava de gerar 97 alertas. A H2 era faltar análise entre arquivos. O Semgrep Pro não detectou nada novo numa amostra de 5 casos, e o CodeQL recuperou 3 de 47 arquivos. A H3 era faltar regra em outro conjunto público, e os três que inspecionamos não trazem regra nova para as duas categorias. A H4 era faltar regra própria. Escrevemos regras e as medimos em casos separados antes de escrevê-las, e elas detectaram 6,7% e 1,8%. As quatro foram rejeitadas. O que mais limita está no gabarito, que vem no próximo slide.</p>
+<div class="direta"><span class="chip">Versão direta · 30 s</span><p>Obrigado, João. Nas CWEs com regra para Go, o Semgrep detectou 18 de 690 vulneráveis, 2,6%. Testamos quatro hipóteses. Conjunto de regras errado, falta de análise entre arquivos, falta de regra em outro conjunto público e falta de regra própria. Trocar o conjunto, usar o Semgrep Pro ou o CodeQL e escrever regras nossas rendeu quase nada. As quatro foram rejeitadas. O que mais limita está no gabarito.</p>
+<p class="corte"><b>Onde cortar.</b> diga só o nome e o resultado de cada hipótese, sem os números.</p>
+</div>
+<div class="obs"><span class="chip">Para quem fala</span> 
+<ul>
+  <li><b>H1</b> · conjunto de regras errado. <b>H2</b> · faltava análise entre arquivos. <b>H3</b> · faltava regra em outro conjunto público. <b>H4</b> · faltava regra própria. As quatro foram rejeitadas.</li>
+  <li>"Casos separados antes de escrevê-las" quer dizer que reservamos os casos de teste antes, para as regras não serem feitas sob medida.</li>
+  <li>Se perguntarem se há outras explicações, o fim da Seção 4.7.5 lista o que não foi descartado. As hipóteses cobriram só a CWE-22 e a CWE-918, então a 400 e a 200 podem ter outras causas. As amostras da H2 foram pequenas, o gosec não rodou, e um alerta do mesmo problema registrado sob outra CWE conta como não detectado.</li>
+</ul>
+<p class="tcc">No TCC · Seção 4.7 (4.7.1 a 4.7.4).</p></div>
+<div class="banca"><span class="chip warn">Banca</span> "Por que o Pro só em 5 casos e o CodeQL em 81?" O CodeQL monta uma base por repositório e avalia todos os casos dele de uma vez. O Pro reanalisava o repositório inteiro a cada caso, com limite de 900 segundos. As duas amostras bastam para descartar a reexecução da base inteira, não para afirmar que análise entre arquivos nunca ajuda.</div>
+<div class="banca"><span class="chip warn">Banca</span> "Por que só CWE-22 e CWE-918 na H2 a H4?" São as duas maiores categorias que dependem do caminho do dado.</div>
+</article>
+<article class="sl d"><h3><span class="nn">27</span>A falha nem sempre está no arquivo marcado<span class="tm">1 min <span class="seta">→</span> 35 s</span></h3>
+<p class="fala">No slide anterior, vimos que trocar a ferramenta ou escrever regras novas rendeu quase nada. Aqui está o motivo. No exemplo, uma falha de caminho de arquivo, a correção acrescentou a verificação no handler.go, então é ele que o gabarito marca como vulnerável. Mas a abertura do arquivo, a operação perigosa, está no armazenamento.go.</p>
+<p class="fala">Lemos os 226 casos de CWE-22 e CWE-918 um a um. Em 25% dos de CWE-22 e 48% dos de CWE-918, a operação perigosa não está no arquivo marcado. Nenhuma regra encontra num arquivo algo que não está nele. Então parte da baixa detecção não é fraqueza do Semgrep, é limite da própria medição. É uma propriedade conhecida das bases montadas a partir de correções, e aqui medimos quanto ela pesa em Go.</p>
+<div class="direta"><span class="chip">Versão direta · 35 s</span><p>Neste exemplo, a correção acrescentou a verificação no handler.go, e é ele que o gabarito marca como vulnerável. Mas a abertura do arquivo, que é a operação perigosa, está no armazenamento.go. Lemos 226 casos um a um. Em 25% dos de caminho de arquivo e 48% dos de SSRF, a operação perigosa não está no arquivo marcado. Nenhuma regra acha num arquivo o que não está nele. Parte da baixa detecção é limite da medição, e não do Semgrep.</p>
+</div>
+<div class="obs"><span class="chip">Para quem fala</span> <b class="sub-cab">Conceito difícil.</b> 
+A correção é feita onde é mais fácil consertar, que nem sempre é onde está o perigo. Como o gabarito marca o arquivo que a correção mudou, às vezes marca o arquivo errado. Esse é o ponto que você adiantou no slide 12, quando disse que a marcação vale para o arquivo inteiro.
+<p class="tcc">No TCC · Seção 4.7.5 (granularidade do rótulo).</p></div>
+<div class="banca"><span class="chip warn">Banca</span> "Se o gabarito marca o handler.go, a não-detecção não é perda real?" Não dá para saber. O Semgrep alerta onde está a operação perigosa. Se ele alertou no armazenamento.go, o alerta cai fora do arquivo marcado e conta como não detectado. Com o gabarito por arquivo, isso fica igual a uma perda real.</div>
+</article>
+<article class="sl d"><h3><span class="nn">28</span>O ZeroFalse só mede o que o analisador já encontrou<span class="tm">1 min 30 s <span class="seta">→</span> 50 s</span></h3>
+<p class="fala">O trabalho mais próximo do nosso é o ZeroFalse, que também usa modelos de linguagem para triar alertas de analisador estático. Ele reporta F1 de 0,912 no OWASP Benchmark e de 0,955 no OpenVuln, os dois em Java. A diferença principal para os nossos números está em como a vulnerabilidade entra na base.</p>
+<p class="fala">O OpenVuln foi montado pelos próprios autores do ZeroFalse. Eles rodam o CodeQL no código antes da correção e marcam cada alerta como verdadeiro ou falso, comparando com o que a correção mudou. A vulnerabilidade que não gera alerta fica de fora. No keycloak, o CodeQL não achou a falha e gerou 19 alertas falsos. Só esses alertas entraram na base, e a falha não foi contada.</p>
+<p class="fala">Aqui, o arquivo vulnerável vem da correção e entra com ou sem alerta. Foi isso que permitiu medir que o Semgrep detecta só 2,4%. Numa base feita de alertas, as falhas que o analisador perde nem aparecem. Há também outras diferenças. Go tem menos regras que Java, o 0,912 é sobre código sintético, o ZeroFalse entrega ao modelo o caminho do dado e usa modelos de topo de linha.</p>
+<p class="fala">O gráfico compara a nossa detecção com estudos que mediram a mesma coisa em vulnerabilidades reais de Java. O ZeroFalse não aparece porque, na base dele, essa taxa não pode ser calculada. No IRIS, de Li e colegas, o CodeQL detecta 22,5%. No estudo de Bennett e colegas, quatro ferramentas detectam de 11% a 26% cada uma, e 38,8% juntas, contando a vulnerabilidade quando qualquer uma a encontra. O Semgrep e os locais ficam abaixo de todos esses valores. O comercial com raciocínio, na triagem, chega perto das quatro juntas, mas ainda deixa passar mais da metade. As bases são diferentes, então o gráfico mostra a ordem de grandeza, e não quem é melhor.</p>
+<div class="direta"><span class="chip">Versão direta · 50 s</span><p>Por que o ZeroFalse reporta F1 acima de 0,9? Pela forma de montar a base. Os autores rodam o CodeQL, e só os alertas entram. A vulnerabilidade que não gera alerta fica de fora. No keycloak, o CodeQL não achou a falha e gerou 19 alertas falsos, e só esses entraram. Aqui, o vulnerável entra com ou sem alerta, e por isso conseguimos medir os 2,4%. O gráfico compara com estudos em Java que mediram a detecção. O CodeQL detecta 22,5% no IRIS, e quatro ferramentas juntas chegam a 38,8%. O Semgrep fica abaixo de todos. As bases são diferentes, então o gráfico mostra a ordem de grandeza.</p>
+<p class="corte"><b>Onde cortar.</b> tire o parágrafo das outras diferenças, que já está escrito no rodapé da esquerda.</p>
+</div>
+<div class="obs"><span class="chip">Para quem fala</span> <b class="sub-cab">Conceito difícil.</b> 
+São duas formas de montar uma base. Na <b>base de alertas</b> (ZeroFalse), só entra o que o analisador alertou, então a falha que ele perde nunca aparece e o F1 parece alto. Na <b>base de correções</b> (a nossa), o vulnerável entra com ou sem alerta, então dá para medir quanto o analisador perde. Não é que o ZeroFalse esteja errado. Ele mede outra coisa.
+<p class="tcc">No TCC · Seção 4.10.1 (por que trabalhos correlatos reportam desempenho superior).</p></div>
+<div class="banca"><span class="chip warn">Banca</span> "No OWASP Benchmark também é assim?" Sim. O OWASP Benchmark já existia, mas a tabela do próprio artigo diz que avaliaram só os casos com alerta do CodeQL.</div>
+<div class="banca"><span class="chip warn">Banca</span> "Por que vocês não usaram o OpenVuln?" É em Java, e montar a base a partir dos alertas esconderia justamente o que o analisador deixa passar.</div>
+</article>
+<p class="troca troca-j"><span class="mk"></span>passa para João · <span class="passa">Para fechar, o João retoma as questões de pesquisa.</span></p>
+</section><div class="joao"><span class="mk mk-j"></span><div><b>João fala · slides 29 a 34 · Considerações finais</b> <span class="dim">· 6:10</span>
+<p>Ele fecha a apresentação e abre para as perguntas. Nas perguntas, você responde sobre os seus slides.</p></div></div>
+
+<section class="sources" aria-label="Fontes"><p class="ve-label caps">Fontes</p>
+<p>Roteiro dividido da defesa (<code>roteiro/tcc2-roteiro-dividido.html</code>), conferido com o texto do TCC em 1º de dezembro de 2026.</p></section>
+</main></body>
+</html>
