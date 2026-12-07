@@ -484,7 +484,7 @@ html, body, main { background:#101318; color:#e8eaed; -webkit-print-color-adjust
 <tr><td>Q2 filtro</td><td>Locais descartam 11 a 16 dos 19. luna 7 a 10, mas mantém 240 a 269 alarmes falsos.</td><td class="num">20</td></tr>
 <tr><td>Pilha</td><td>98,2% de redução e 84,2% perdidos. gemini-2.5-pro no ZeroFalse 23%. Rican 45%.</td><td class="num">21</td></tr>
 <tr><td>Q2 triagem</td><td>Locais 4% a 7%. luna 17%, com raciocínio 33% a 39%. 51,4% com 44% de alarme nos seguros.</td><td class="num">22</td></tr>
-<tr><td>Detecção</td><td>18 de 690 = 2,6% (CWEs com regra). 19 de 797 = 2,4% (todas). Primeira coleta 11 de 257.</td><td class="num">26</td></tr>
+<tr><td>Detecção</td><td>19 de 797 = 2,4%. O TCC traz também 18 de 690 = 2,6%, que é só a coleta da OSV.</td><td class="num">26</td></tr>
 <tr><td>Hipóteses</td><td>H1 perdia 97 alertas. H2 Pro 0 em 5, CodeQL 3 de 47. H4 6,7% e 1,8%.</td><td class="num">26</td></tr>
 <tr><td>Arquivo marcado</td><td>226 casos lidos. 25% (CWE-22) e 48% (CWE-918) sem a operação perigosa.</td><td class="num">27</td></tr>
 <tr><td>ZeroFalse</td><td>F1 0,912 e 0,955 em Java. keycloak 19 alertas falsos. CodeQL 22,5% no IRIS. Quatro ferramentas 38,8%.</td><td class="num">28</td></tr>
@@ -711,9 +711,9 @@ Pense numa régua de exigência. Um modelo que entende melhor acerta mais seguro
 <p class="ve-label caps"><span class="mk mk-d"></span>Bloco 4 de 4 · slides 26 a 28 · 3:40 completo, 1:55 direto</p>
 <h2>Por que o Semgrep detecta pouco</h2>
 <article class="sl d"><h3><span class="nn">26</span>Por que o Semgrep detecta tão pouco<span class="tm">1 min 10 s <span class="seta">→</span> 30 s</span></h3>
-<p class="fala"><span class="passa">Obrigado, João.</span> O Semgrep detectou 18 de 690 vulneráveis nas CWEs que têm regra para Go, 2,6%, ou 19 de 797 contando todas. E coletar mais não ajudou. A primeira coleta deu 11 de 257, 4,28%, e ampliá-la para a OSV inteira baixou a taxa. Por isso testamos quatro hipóteses.</p>
+<p class="fala"><span class="passa">Obrigado, João.</span> O Semgrep detectou só 19 dos 797 vulneráveis, 2,4%. Para entender por quê, testamos quatro hipóteses.</p>
 <p class="fala">A H1 era o conjunto de regras errado, mas o conjunto específico para Go tem menos regras que o p/default e deixava de gerar 97 alertas. A H2 era faltar análise entre arquivos. O Semgrep Pro não detectou nada novo numa amostra de 5 casos, e o CodeQL recuperou 3 de 47 arquivos. A H3 era faltar regra em outro conjunto público, e os três que inspecionamos não trazem regra nova para as duas categorias. A H4 era faltar regra própria. Escrevemos regras e as medimos em casos separados antes de escrevê-las, e elas detectaram 6,7% e 1,8%. As quatro foram rejeitadas. O que mais limita está no gabarito, que vem no próximo slide.</p>
-<div class="direta"><span class="chip">Versão direta · 30 s</span><p>Obrigado, João. Nas CWEs com regra para Go, o Semgrep detectou 18 de 690 vulneráveis, 2,6%. Testamos quatro hipóteses. Conjunto de regras errado, falta de análise entre arquivos, falta de regra em outro conjunto público e falta de regra própria. Trocar o conjunto, usar o Semgrep Pro ou o CodeQL e escrever regras nossas rendeu quase nada. As quatro foram rejeitadas. O que mais limita está no gabarito.</p>
+<div class="direta"><span class="chip">Versão direta · 30 s</span><p>Obrigado, João. O Semgrep detectou só 19 dos 797 vulneráveis, 2,4%. Testamos quatro hipóteses. Conjunto de regras errado, falta de análise entre arquivos, falta de regra em outro conjunto público e falta de regra própria. Trocar o conjunto, usar o Semgrep Pro ou o CodeQL e escrever regras nossas rendeu quase nada. As quatro foram rejeitadas. O que mais limita está no gabarito.</p>
 <p class="corte"><b>Onde cortar.</b> diga só o nome e o resultado de cada hipótese, sem os números.</p>
 </div>
 <div class="obs"><span class="chip">Para quem fala</span> 

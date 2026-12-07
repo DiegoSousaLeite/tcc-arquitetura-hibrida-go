@@ -156,11 +156,11 @@ _O João segue com a Q3 e a Q4._ (passa para o João)
 
 ### 26 · Por que o Semgrep detecta tão pouco (1 min 10 s → 30 s)
 
-_Obrigado, João._ O Semgrep detectou 18 de 690 vulneráveis nas CWEs que têm regra para Go, 2,6%, ou 19 de 797 contando todas. E coletar mais não ajudou. A primeira coleta deu 11 de 257, 4,28%, e ampliá-la para a OSV inteira baixou a taxa. Por isso testamos quatro hipóteses.
+_Obrigado, João._ O Semgrep detectou só 19 dos 797 vulneráveis, 2,4%. Para entender por quê, testamos quatro hipóteses.
 
 A H1 era o conjunto de regras errado, mas o conjunto específico para Go tem menos regras que o p/default e deixava de gerar 97 alertas. A H2 era faltar análise entre arquivos. O Semgrep Pro não detectou nada novo numa amostra de 5 casos, e o CodeQL recuperou 3 de 47 arquivos. A H3 era faltar regra em outro conjunto público, e os três que inspecionamos não trazem regra nova para as duas categorias. A H4 era faltar regra própria. Escrevemos regras e as medimos em casos separados antes de escrevê-las, e elas detectaram 6,7% e 1,8%. As quatro foram rejeitadas. O que mais limita está no gabarito, que vem no próximo slide.
 
-**Versão direta (30 s).** Obrigado, João. Nas CWEs com regra para Go, o Semgrep detectou 18 de 690 vulneráveis, 2,6%. Testamos quatro hipóteses. Conjunto de regras errado, falta de análise entre arquivos, falta de regra em outro conjunto público e falta de regra própria. Trocar o conjunto, usar o Semgrep Pro ou o CodeQL e escrever regras nossas rendeu quase nada. As quatro foram rejeitadas. O que mais limita está no gabarito.
+**Versão direta (30 s).** Obrigado, João. O Semgrep detectou só 19 dos 797 vulneráveis, 2,4%. Testamos quatro hipóteses. Conjunto de regras errado, falta de análise entre arquivos, falta de regra em outro conjunto público e falta de regra própria. Trocar o conjunto, usar o Semgrep Pro ou o CodeQL e escrever regras nossas rendeu quase nada. As quatro foram rejeitadas. O que mais limita está no gabarito.
 
 ### 27 · A falha nem sempre está no arquivo marcado (1 min → 35 s)
 

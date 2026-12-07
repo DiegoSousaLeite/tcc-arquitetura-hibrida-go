@@ -394,7 +394,7 @@ Mudar uma variável por vez é o que permite dizer que uma diferença veio daque
 <div class="obs"><span class="chip">Para quem fala</span> 
 <p class="conta">19 de 797 vulneráveis = 2,4% (detecção do Semgrep)<br>19 de 827 alertas    = 2,3% (alertas que são reais)<br>1 caso de 19         = 5,3 pontos de recall</p>
 <ul>
-  <li>Não confunda com o 2,6% do slide 26. Lá a conta é 18 de 690, só nas CWEs que têm regra para Go.</li>
+  <li>O TCC traz também 2,6%, que é 18 de 690, só a coleta da OSV nas CWEs que têm regra para Go.</li>
   <li>A última frase liga com o slide 13, em que o Diego explicou a triagem.</li>
 </ul>
 <p class="tcc">No TCC · Seção 4.1.</p></div>
@@ -515,9 +515,9 @@ Raciocínio, no luna, é o modo em que o modelo pensa antes de responder, em esf
 <p class="ve-label caps"><span class="mk mk-d"></span>Diego · slides 26 a 28 · 3:40 completo, 1:55 direto</p>
 <h2>Por que o Semgrep detecta pouco</h2>
 <article class="sl d"><h3><span class="nn">26</span>Por que o Semgrep detecta tão pouco<span class="tm">1 min 10 s <span class="seta">→</span> 30 s</span></h3>
-<p class="fala"><span class="passa">Obrigado, João.</span> O Semgrep detectou 18 de 690 vulneráveis nas CWEs que têm regra para Go, 2,6%, ou 19 de 797 contando todas. E coletar mais não ajudou. A primeira coleta deu 11 de 257, 4,28%, e ampliá-la para a OSV inteira baixou a taxa. Por isso testamos quatro hipóteses.</p>
+<p class="fala"><span class="passa">Obrigado, João.</span> O Semgrep detectou só 19 dos 797 vulneráveis, 2,4%. Para entender por quê, testamos quatro hipóteses.</p>
 <p class="fala">A H1 era o conjunto de regras errado, mas o conjunto específico para Go tem menos regras que o p/default e deixava de gerar 97 alertas. A H2 era faltar análise entre arquivos. O Semgrep Pro não detectou nada novo numa amostra de 5 casos, e o CodeQL recuperou 3 de 47 arquivos. A H3 era faltar regra em outro conjunto público, e os três que inspecionamos não trazem regra nova para as duas categorias. A H4 era faltar regra própria. Escrevemos regras e as medimos em casos separados antes de escrevê-las, e elas detectaram 6,7% e 1,8%. As quatro foram rejeitadas. O que mais limita está no gabarito, que vem no próximo slide.</p>
-<div class="direta"><span class="chip">Versão direta · 30 s</span><p>Obrigado, João. Nas CWEs com regra para Go, o Semgrep detectou 18 de 690 vulneráveis, 2,6%. Testamos quatro hipóteses. Conjunto de regras errado, falta de análise entre arquivos, falta de regra em outro conjunto público e falta de regra própria. Trocar o conjunto, usar o Semgrep Pro ou o CodeQL e escrever regras nossas rendeu quase nada. As quatro foram rejeitadas. O que mais limita está no gabarito.</p>
+<div class="direta"><span class="chip">Versão direta · 30 s</span><p>Obrigado, João. O Semgrep detectou só 19 dos 797 vulneráveis, 2,4%. Testamos quatro hipóteses. Conjunto de regras errado, falta de análise entre arquivos, falta de regra em outro conjunto público e falta de regra própria. Trocar o conjunto, usar o Semgrep Pro ou o CodeQL e escrever regras nossas rendeu quase nada. As quatro foram rejeitadas. O que mais limita está no gabarito.</p>
 <p class="corte"><b>Onde cortar.</b> diga só o nome e o resultado de cada hipótese, sem os números.</p>
 </div>
 <div class="obs"><span class="chip">Para quem fala</span> 
