@@ -873,7 +873,7 @@ func (o *OIDC) HandleLogin(rw http.ResponseWriter, ...) {
           <tr class="formula-row"><td><b>J de Youden</b></td><td>\(J = \dfrac{VP}{VP + FN} - \dfrac{FP}{FP + VN}\) <span class="sub">— <em>recall</em> nos injetados menos alarme nos seguros · 0 é o acaso, 1 é perfeito</span></td></tr>
         </table>
         <p class="mini-nota" style="margin-top:0.5em"><b>VP</b> = vulnerável mantido · <b>FN</b> = vulnerável descartado · <b>FP</b> = seguro mantido · <b>VN</b> = seguro descartado</p>
-        <p class="mini-nota" style="font-size:0.56em; line-height:1.45; color:var(--ink-2); margin-top:0.4em">O MCC usa os quatro números e não engana quando só 2,3% dos casos são vulneráveis. O McNemar compara os dois <em>prompts</em> caso a caso, em todos os alertas, e conta só os casos em que eles discordam. Com menos de 25 discordâncias, usa o teste binomial exato. Abaixo de <i>p</i> = 0,05, a diferença é significativa.</p>
+        <p class="mini-nota" style="font-size:0.56em; line-height:1.45; color:var(--ink-2); margin-top:0.4em">O MCC usa os quatro números e não engana quando só 2,3% dos alertas são vulneráveis. O McNemar compara os dois <em>prompts</em> caso a caso, em todos os alertas, e conta só os casos em que eles discordam. Com menos de 25 discordâncias, usa o teste binomial exato. Abaixo de <i>p</i> = 0,05, a diferença é significativa.</p>
       </section>
 
       <!-- ============ BACKUP 3: H2 E H4 ============ -->
