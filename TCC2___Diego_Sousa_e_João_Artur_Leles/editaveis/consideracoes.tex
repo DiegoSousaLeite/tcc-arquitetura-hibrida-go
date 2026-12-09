@@ -44,7 +44,7 @@ Além das respostas às questões de pesquisa, o trabalho deixa quatro contribui
 \section{Trabalhos Futuros}
 \label{sec:futuros}
 
-Os resultados indicam cinco direções para continuar a pesquisa.
+Os resultados indicam sete direções para continuar a pesquisa.
 
 \begin{itemize}
     \item \textbf{O modelo antes do analisador:} usar o modelo de linguagem para identificar, em cada projeto, as funções que recebem entrada externa, manipulam caminhos de arquivo ou sanitizam dados, e transformá-las em regras validadas para o Semgrep, como fazem o \textit{MEMHINT} e o \textit{IRIS} em outras linguagens \cite{huang2026memhint, li2025iris}. É a única posição em que o modelo poderia aumentar a detecção (Seção~\ref{subsec:consequencias}).
@@ -52,6 +52,8 @@ Os resultados indicam cinco direções para continuar a pesquisa.
     \item \textbf{O \textit{gosec} autônomo:} o \textit{gosec} é um analisador de segurança próprio para Go, independente do Semgrep, e tem regras para as duas categorias que o Semgrep quase não detecta, a G304, para abertura de arquivo com caminho variável, e a G107, para requisição a uma URL variável. Essas regras não estão no conjunto de mesmo nome do Semgrep, e o \textit{gosec} não foi executado neste trabalho. Executá-lo mostraria se ele detecta esses casos e, sobretudo, se distingue a versão vulnerável da corrigida, que costumam ter a mesma forma (Seção~\ref{subsec:h3}).
     \item \textbf{Rótulo mais preciso:} neste trabalho, o caso vulnerável é o arquivo alterado pela correção, e em parte dos casos a operação perigosa está em outro arquivo, o que conta como falha do analisador sem que ele tivesse como acertar. Rotular a função ou a linha em que a operação perigosa de fato está permitiria separar o que o analisador realmente deixa passar do que é erro do rótulo (Seção~\ref{subsec:sobra}).
     \item \textbf{Modelos de topo de linha:} repetir a comparação com modelos de topo de linha, que não foram medidos aqui, para verificar se os dois limites persistem.
+    \item \textbf{Priorizar em vez de descartar:} usar o modelo para ordenar os alertas, do mais para o menos provável de ser vulnerável, sem descartar nenhum. O desenvolvedor começaria pelo topo da lista, e a decisão final ficaria com ele. Esse uso evita a supressão excessiva e se mede pela posição dos vulneráveis na lista, e não pela taxa de descarte.
+    \item \textbf{Estudo com desenvolvedores:} verificar com desenvolvedores se a redução de alertas, ou a lista ordenada pelo modelo, diminui de fato a fadiga e o tempo de revisão, o que este trabalho não mediu.
 \end{itemize}
 
 Em resumo, o modelo de linguagem reduziu o ruído daquilo que o analisador encontrou, mas não recuperou o que ele deixou passar. Para que a arquitetura híbrida vá além do papel de filtro, o caminho indicado por este trabalho é levar o modelo para antes do analisador e construir o gabarito com mais precisão.
