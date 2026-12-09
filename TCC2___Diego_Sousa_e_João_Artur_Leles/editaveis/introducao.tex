@@ -49,7 +49,7 @@ Desenvolver uma abordagem automatizada, baseada em LLM, para a triagem e filtrag
 \begin{itemize}
     \item Selecionar e preparar uma base de dados a partir de repositórios de código aberto na linguagem Go, submetendo-os à ferramenta de análise estática Semgrep para gerar uma base inicial de relatórios contendo vulnerabilidades.
     \item Desenvolver um componente para enriquecimento semântico, responsável por interpretar os relatórios do Semgrep, identificar a localização de cada alerta e anexar o código da função que o contém.
-    \item Estruturar uma arquitetura de \textit{prompts} que integre regras teóricas de segurança com as peculiaridades de cada linguagem.
+    \item Estruturar uma arquitetura de \textit{prompts} que integre regras teóricas de segurança com as peculiaridades da linguagem.
     \item Empregar LLMs como motores de inferência para processar e classificar os alertas distinguindo os falsos positivos de vulnerabilidades reais.
     \item Comparar quantitativamente o desempenho do fluxo em relação à análise estática convencional, mensurando métricas como a taxa de redução de falsos positivos e a retenção de vulnerabilidades reais.
     \item Documentar e disponibilizar a esteira desenvolvida, assim como os resultados gerados pelos modelos, em formato estruturado para permitir a replicação do experimento.
@@ -78,14 +78,12 @@ As seguintes macro-atividades compõem o escopo de execução da pesquisa:
 \end{itemize}
 
 \section{Organização}
-O trabalho foi organizado em cinco capítulos, sendo eles:
+O trabalho foi organizado em cinco capítulos.
 
 \begin{itemize}
-    \item Introdução;
-    \item Referencial teórico;
-    \item Metodologia;
-    \item Resultados;
-    \item Considerações finais.
+    \item \textbf{Introdução.} Apresenta o problema dos alarmes falsos da análise estática, as questões de pesquisa e os objetivos do trabalho.
+    \item \textbf{Referencial teórico (Capítulo~\ref{cap:referencial}).} Reúne os conceitos de análise estática, modelos de linguagem e engenharia de \textit{prompts}, além dos trabalhos relacionados.
+    \item \textbf{Metodologia (Capítulo~\ref{cap:metodologia}).} Descreve a esteira simbólico-neural, os \textit{prompts}, a construção da base, os modelos, as rodadas do experimento e as métricas.
+    \item \textbf{Resultados (Capítulo~\ref{cap:resultados}).} Responde à questão geral e às questões Q1 a Q4, investiga por que o Semgrep detecta tão poucos vulneráveis e compara os modelos.
+    \item \textbf{Considerações finais (Capítulo~\ref{cap:consideracao}).} Resume as respostas, os limites da arquitetura, as contribuições e os trabalhos futuros.
 \end{itemize}
-
-Na sequência do trabalho, o Capítulo~\ref{cap:referencial} apresenta o referencial teórico no qual este estudo se baseia; o Capítulo~\ref{cap:metodologia} descreve a metodologia adotada para a coleta e a análise dos dados; o Capítulo~\ref{cap:resultados} apresenta os resultados do experimento e a sua discussão; e o Capítulo~\ref{cap:consideracao} apresenta as considerações finais.
