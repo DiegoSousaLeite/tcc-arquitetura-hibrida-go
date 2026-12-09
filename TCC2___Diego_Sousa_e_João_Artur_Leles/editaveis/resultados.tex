@@ -103,10 +103,10 @@ Por isso as execuções também usam o modo de triagem (Seção~\ref{subsec:modo
 
 Uma dúvida possível é se os casos vindos do gabarito, por virem de outra fonte, ficariam mais fáceis de acertar. Não ficaram: na Rodada 4, o modelo acertou menos de 1\% deles, por razões discutidas na Seção~\ref{subsec:q1enquadramento}, enquanto nos 19 casos detectados pelo Semgrep, que servem de comparação (Seção~\ref{subsec:modos}), acertou entre 0\% e 15,8\%, conforme o \textit{prompt}. Como são só 19 casos, essa comparação é um indício, e não uma prova.
 
-\section{Questão Geral: Redução da Fadiga de Alertas}
+\section{Questão Geral: Redução dos Alertas a Revisar}
 \label{sec:geral}
 
-A Questão Geral pergunta como auxiliar o desenvolvedor na avaliação do resultado da análise estática de forma a reduzir a fadiga de alertas, e a metodologia associa a ela duas métricas: a Taxa de Redução de Alertas (TRA) e a Proporção de Falsos Positivos Filtrados. Ambas são medidas no modo de filtro, sobre os 827 alertas que chegam ao modelo: os 808 alarmes falsos e os 19 vulneráveis da Figura~\ref{fig:funil}. A TRA é calculada sobre todos eles, e a proporção de falsos positivos filtrados, apenas sobre os 808 alarmes falsos.
+A Questão Geral pergunta como auxiliar o desenvolvedor na avaliação do resultado da análise estática, reduzindo o número de alarmes falsos que ele precisa revisar, e a metodologia associa a ela duas métricas: a Taxa de Redução de Alertas (TRA) e a Proporção de Falsos Positivos Filtrados. Ambas são medidas no modo de filtro, sobre os 827 alertas que chegam ao modelo: os 808 alarmes falsos e os 19 vulneráveis da Figura~\ref{fig:funil}. A TRA é calculada sobre todos eles, e a proporção de falsos positivos filtrados, apenas sobre os 808 alarmes falsos.
 
 \begin{table}[htpb]
     \centering
@@ -782,6 +782,8 @@ As limitações de desenho foram declaradas na Seção~\ref{sec:limitacoes}. Est
 \textbf{Granularidade do rótulo:} em 25,4\% dos casos de CWE-22 e 48,2\% dos de CWE-918, o arquivo rotulado não contém a operação perigosa, e a não detecção desses casos não diz nada sobre o analisador (Seção~\ref{subsec:sobra}). A auditoria da Q4 mostra o mesmo efeito do lado do modelo (Seção~\ref{subsec:q4resultado}).
 
 \textbf{Classe negativa aproximada:} o SastBench rotula como falso positivo todo alerta que não tem a CWE da vulnerabilidade corrigida \cite{feiglin2026sastbench}, e parte desses alertas pode ser vulnerabilidade real de outra categoria. A auditoria da Q4 mostrou que parte dos alertas seguros mantidos pelo modelo não pode ser decidida só com o trecho entregue (Seção~\ref{subsec:q4resultado}). A TRA e a proporção de falsos positivos filtrados foram, assim, calculadas sobre um gabarito negativo que, em parte, não pode ser decidido olhando só uma função.
+
+\textbf{Fadiga não medida:} o trabalho mede quantos alarmes falsos o desenvolvedor deixaria de revisar, mas não se isso reduz a fadiga dele. Medir a fadiga exigiria um estudo com desenvolvedores, que não foi feito.
 
 \textbf{A CWE vem do gabarito:} o \textit{prompt} especialista recebe a CWE do gabarito. No modo de filtro, isso não dá vantagem ao modelo, porque o alerta só chega a ele quando a regra declara essa mesma CWE. Nos injetados, não há alerta, e por isso os números do modo de triagem são otimistas (Seção~\ref{subsec:q2triagem}).
 

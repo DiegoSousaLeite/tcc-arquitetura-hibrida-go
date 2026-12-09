@@ -583,7 +583,7 @@ A Figura~\ref{fig:matrizes} resume essa estrutura no modo de filtro. Nela, a mar
 \subsection{Análise Quantitativa}
 As métricas quantitativas foram definidas para mensurar objetivamente a performance das diferentes estratégias de \textit{prompting} aplicadas ao LLM.
 
-\textbf{Questão Geral: Como auxiliar o desenvolvedor na avaliação do resultado da análise estática (SAST) de forma a reduzir a fadiga de alertas?}
+\textbf{Questão Geral: Como auxiliar o desenvolvedor na avaliação do resultado da análise estática (SAST), reduzindo o número de alarmes falsos que ele precisa revisar?}
 \begin{itemize}
 \item \textbf{Taxa de Redução de Alertas (TRA):} Mede o percentual absoluto de alertas que o \textit{pipeline} rotulou como seguros em relação ao volume total de alertas analisados. É calculada pela proporção de decisões de descarte (instâncias classificadas como negativas) sobre o total de validações realizadas pela IA: $\mathrm{TRA} = \frac{\mathrm{VN} + \mathrm{FN}}{\mathrm{VP} + \mathrm{VN} + \mathrm{FP} + \mathrm{FN}}$.
 \item \textbf{Proporção de Falsos Positivos Filtrados:} Avalia a eficiência do sistema em identificar os alarmes falsos, calculada pela razão entre os alarmes falsos corretamente identificados pelo LLM e o total de falsos positivos reais presentes na amostra: $\frac{\mathrm{VN}}{\mathrm{VN} + \mathrm{FP}}$.
